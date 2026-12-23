@@ -31,7 +31,7 @@ body {
 }
 header, main, footer {width: min(90%, 1080px); margin-inline: auto}
 h1, h2, h3, p, fieldset {margin: 0}
-h1, h2, h3, .masthead p, #step {
+h1, h2, h3, #step {
   font: 600 clamp(1.875rem, 3.3vw, 2.875rem)/1.12 var(--title);
   text-transform: uppercase;
   text-wrap: balance;
@@ -65,17 +65,18 @@ header .jump:hover {background: var(--ink); border-color: var(--ink); color: whi
 /* The three lines and the falling arrow share a single, scalable masthead. */
 main {container-type: inline-size}
 .masthead {display: grid; grid-template-columns: 62% 36%; justify-content: space-between; align-items: center; margin-block: 4cqw}
-.masthead p {font-size: 11cqw; font-weight: 700; line-height: 1.02; letter-spacing: -.025em; color: var(--orange)}
+.masthead h1 {font-size: 7.5cqw; font-weight: 700; line-height: 1.08; letter-spacing: -.025em}
+.masthead h1:lang(ms) {font-size: 8.6cqw}
 .masthead span {display: block}
-.masthead span:first-child {color: var(--ink)}
-.masthead span:last-child {font-size: .6em; margin-top: .12em}
+.masthead span:last-child {color: var(--orange); font-size: 1.14em}
+.masthead h1:lang(ms) span:last-child {font-size: 1em}
 .masthead svg {width: .91em; color: var(--ink); vertical-align: -.03em}
 .masthead img {align-self: center}
 
 section {margin-block: 0 var(--space); scroll-margin-top: 1rem}
-h1, h2 {display: flex; align-items: center; gap: .4em; margin-bottom: .55em; font-weight: 700; font-size: clamp(1.75rem, 4.2cqw, 2.875rem)}
+h2 {display: flex; align-items: center; gap: .4em; margin-bottom: .55em; font-weight: 700; font-size: clamp(1.75rem, 4.2cqw, 2.875rem)}
 .number {display: grid; place-content: center; width: 1.36em; height: 1.36em; flex: none; color: white; background: var(--ink); border-radius: 50%; padding-bottom: .08em}
-:is(h1, h2)::after {content: ""; height: 2px; flex: 1; margin-left: .15em; background: var(--line)}
+h2::after {content: ""; height: 2px; flex: 1; margin-left: .15em; background: var(--line)}
 .story {display: grid; grid-template-columns: 26% 1fr; column-gap: 4%; align-items: center}
 .story > * {min-width: 0}
 .story img {width: 100%; max-width: 288px; justify-self: center}
@@ -185,8 +186,8 @@ footer {border-top: 2px solid var(--ink)}
   header .jump {padding: 0 8px; font-size: .93rem; min-height: 44px}
   .links, header {gap: 4px}
   .masthead {margin-block: 7cqw}
-  h1, h2 {font-size: clamp(1.4rem, 6.5cqw, 1.875rem); line-height: 1.15}
-  :is(h1, h2)::after {display: none}
+  h2 {font-size: clamp(1.4rem, 6.5cqw, 1.875rem); line-height: 1.15}
+  h2::after {display: none}
   .story {display: flow-root}
   .story img {float: left; width: 34%; margin: 4px 4% 4px 0; max-width: 152px}
   .story .action {font-size: 1rem}
