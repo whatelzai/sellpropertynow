@@ -41,7 +41,7 @@ async function api(params,body){
   const response=await fetch('/api/portal?'+new URLSearchParams(params),body?{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
   }:{})
-  if(response.status===401) location.replace('/')
+  if(response.status===401) location.reload()
   if(!response.ok) throw Error()
   return response.status===204?null:response.json()
 }

@@ -7,7 +7,8 @@ async function signIn({credential}) {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({credential})
     })
-    if (response.ok) return location.replace('/')
+    // Refetch the signed-in page without dropping a link to #leads from an alert.
+    if (response.ok) return location.reload()
     message.textContent = 'Access denied. Use an approved Google account.'
   } catch {
     message.textContent = 'Could not connect. Please try again.'
