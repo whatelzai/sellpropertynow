@@ -35,6 +35,16 @@ for (const routes of [homes, forms]) {
       }
       const enquiries = anchors.filter(href => Object.values(forms).includes(href))
       assert.deepEqual(new Set(enquiries), new Set([forms[locale]]))
+      const sections = [...html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)]
+      for (const target of ['hero', 'contact']) {
+        const section = sections.find(([, tag]) => {
+          const attrs = attributes(tag)
+          return attrs.id === target || attrs.class?.split(/\s+/).includes(target)
+        })
+        assert.ok(section, 'Missing ' + target + ' section')
+        const actions = section[2].match(/<a\b[^>]*>/gi) || []
+        assert.ok(actions.some(tag => attributes(tag).href === forms[locale]), 'Missing ' + target + ' enquiry link')
+      }
       for (const href of anchors.filter(href => href.startsWith('#'))) {
         assert.ok(html.includes('id="' + href.slice(1) + '"'), 'Missing destination for ' + href)
       }
@@ -59,6 +69,9 @@ test('the rent comparison is separate from lead intake in both languages', () =>
       assert.equal(input.autocomplete, 'off')
     }
     assert.ok(rental.includes('href="' + forms[locale] + '"'))
+    for (const id of ['monthly-result', 'yearly-result', 'rent-needed']) {
+      assert.ok(rental.includes('id="' + id + '"'), 'Missing rental result ' + id)
+    }
     const [rent, payment, fees] = inputs.map(input => Number(input.value.replaceAll(',', '')))
     const fallback = rental.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
     assert.ok(fallback.includes('RM ' + (payment + fees - rent).toLocaleString('en-MY')))

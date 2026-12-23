@@ -60,18 +60,18 @@ nav a:hover,.jump:hover,.language:hover,footer small a:hover {text-decoration: u
 section {padding: var(--space) var(--gutter)}
 section>div {min-width: 0}
 
-/* The street and the smaller window share one grid, leaving the copy clear. */
+/* The apartments and the smaller window share one grid, leaving the copy clear. */
 .hero {
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  grid-template-columns: 49fr 51fr;
   align-items: center;
-  padding-block: clamp(32px, 4vw, 80px) var(--space);
+  padding-block: clamp(30px, 3.2vw, 60px) clamp(54px, 5vw, 90px);
 }
-h1 {font-size: clamp(3.5rem, 7.6vw, 8.2rem); line-height: .98}
+h1 {font-size: min(5.55vw, 6rem); line-height: 1.02}
 h1>span {display: block; overflow: clip; padding-block: .23em; margin-block: -.23em}
 h1>span>span {display: block}
-h1>span+span {padding-left: .96em}
-.headline p {max-width: min(34ch, 91%); font-size: var(--lead); margin: 28px 0}
+h1>span+span {padding-left: .46em}
+.headline p {max-width: min(38ch, 89%); font-size: var(--lead); margin: 28px 0}
 .headline .reply {font-size: 1rem; max-width: 95%; color: var(--quiet); margin: 14px 0 0}
 .action {background: var(--blue); color: white; border-radius: 5px; padding: 15px 23px; gap: 24px}
 .action:hover {background: var(--ink)}
@@ -80,18 +80,14 @@ h1>span+span {padding-left: .96em}
 .street {grid-area: 1/2/3/4; aspect-ratio: 1.16; margin-bottom: 7%}
 .window {grid-area: 2/1/3/3; align-self: end; aspect-ratio: 4/5; border: clamp(6px,.7vw,14px) solid var(--paper); border-left: none; border-bottom: none}
 
-/* Two sets of questions, each with the original local photograph captioned. */
-#situation,#questions,#rental,#prepare {
+#questions,#rental,#why {
   display: grid;
   grid-template-columns: 5fr 6fr;
   gap: min(7.3vw,128px);
   align-items: start;
 }
-#situation {padding-top: clamp(36px, 4vw, 64px)}
-.situation-intro p,#questions h2+p,.intro p {margin-top: 20px; color: var(--quiet)}
-.situation-intro .jump,.intro .jump,#rental .jump,.stories .jump {margin-top: 14px}
-.situation-intro figure {width: 81%; margin-top: 42px}
-.situation-intro img {aspect-ratio: 1.68}
+#questions h2+p,.intro p {margin-top: 20px; color: var(--quiet)}
+#rental .jump {margin-top: 14px}
 #questions figure {margin-top: 32px}
 #questions img {aspect-ratio: 1.6}
 summary {
@@ -114,7 +110,7 @@ details[open] summary,summary:hover,details a {color: var(--blue)}
 details p {max-width: 52ch; margin: 0 2em 13px 0; color: var(--quiet)}
 details a {text-decoration: underline}
 details:first-child summary {padding-top: 4px}
-#questions {grid-template-columns: 6fr 5fr}
+#questions {grid-template-columns: 6fr 5fr; padding-top: 0}
 #questions>div:first-child {grid-column: 2}
 #questions>div+div {grid-column: 1; grid-row: 1}
 
@@ -147,19 +143,14 @@ input {flex: none; margin: 0; accent-color: var(--blue)}
 .comparison {margin: 26px 0 32px; display: grid; gap: 16px}
 .comparison>div {display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: end}
 .comparison span {font-weight: 500}
+#rent-needed {font-weight: 600; white-space: nowrap}
 .comparison>div::after {content: ""; grid-column: 1/-1; background: var(--blue); height: 10px; transform-origin: left; transform: scaleX(var(--amount))}
 .comparison>div+div::after {background: var(--ink)}
 
-#why {display: grid; grid-template-columns: 5fr 6fr; gap: min(7.3vw,128px)}
-.intro h2 span {display: block; margin-left: .9em}
-.benefits {display: grid; gap: 30px}
-.benefits p {margin-top: 8px; color: var(--quiet); max-width: 50ch}
-#prepare {background: #eeeee9; align-items: center; padding-block: calc(var(--space)*.73)}
-#prepare p {margin-top: 16px}
-#prepare fieldset {padding: 0}
-#prepare label {min-height: 48px; padding-block: 9px}
-#prepare input {width: 22px; height: 22px; cursor: pointer}
-#prepare label:has(:checked) {color: var(--quiet); text-decoration: line-through}
+#why {align-items: center}
+#why img {aspect-ratio: 1/1}
+.benefits {display: grid; gap: 24px; margin-top: 30px}
+.benefits p {margin-top: 8px; max-width: 50ch}
 
 #contact {padding: 0}
 #contact a {
@@ -188,13 +179,11 @@ footer small a {display: inline-block; padding-block: 6px}
 }
 @media (max-width: 1060px) {
   nav {display: none}
-  .hero {grid-template-columns: 46fr 54fr}
-  h1 {font-size: 8.2vw}
   .headline p {margin-block: 19px}
   .street {aspect-ratio: 4/5}
   .window {aspect-ratio: .75}
-  .situation-intro figure {width: 100%}
-  #situation,#questions,#rental,#why,#prepare {gap: 5vw}
+  #questions,#rental,#why {gap: 5vw}
+  #why img {aspect-ratio: 4/5}
   #rental input {width: 125px}
   #contact p {max-width: 46%}
 }
@@ -206,27 +195,25 @@ footer small a {display: inline-block; padding-block: 6px}
   .links {gap: 8px}
   header .jump {gap: .4em}
   section {padding-block: 56px}
-  .hero,#situation,#rental,#why,#prepare,#questions {display: block}
+  .hero,#rental {display: block}
   .hero {padding-block: 34px 42px}
-  h1 {font-size: min(16.5vw,5.8rem)}
+  h1 {font-size: min(11vw,4.4rem)}
   .headline p {font-size: 1.17rem; max-width: 36ch; margin-block: 18px 22px}
-  .headline .reply {margin-top: 12px}
+  .headline .reply {margin-top: 12px; max-width: 100%}
   .action {padding: 14px 20px}
   .panorama {margin-top: 34px}
   .street {aspect-ratio: 1.14}
   .window {aspect-ratio: 4/5}
-  #situation,#questions {display: flex; flex-direction: column; gap: 26px}
-  .situation-intro,#questions>div:first-child {display: contents}
-  section figure,.situation-intro figure,#questions figure {width: 100%; order: 1; margin: 6px 0 0}
-  .situation-intro p,#questions h2+p,.situation-intro .jump {margin-top: -10px}
-  .situation-intro .jump {padding-block: 6px}
+  #why,#questions {display: flex; flex-direction: column; gap: 26px}
+  #questions>div:first-child {display: contents}
+  #why figure,#questions figure {width: 100%; order: 1; margin: 6px 0 0}
+  #why img {aspect-ratio: 1.6}
+  #questions h2+p {margin-top: -10px}
   summary {gap: .65em; font-size: 1.18rem; padding-block: 13px}
   details p {margin-right: 1.3em}
   #rental input {width: 128px}
   .estimate,.benefits {margin-top: 32px}
   .comparison {margin-block: 22px}
-  .intro h2 span {display: inline; margin: 0}
-  #prepare fieldset {margin-top: 18px}
   #contact a {display: block}
   #contact p {max-width: 36ch; margin-bottom: 30px}
   footer {grid-template-columns: 1fr auto; gap: 4px 12px; padding-block: 30px}
@@ -242,9 +229,9 @@ footer small a {display: inline-block; padding-block: 6px}
 }
 @media (max-height: 480px) and (orientation: landscape) {
   header {padding-block: 5px}
-  .hero {display: grid; grid-template-columns: 55fr 45fr; padding-block: 16px 36px}
-  h1 {font-size: min(9vw,13svh)}
-  .headline p {font-size: 1rem; margin-block: 10px}
+  .hero {display: grid; grid-template-columns: 59fr 41fr; padding-block: 10px 32px}
+  h1 {font-size: min(6vw,11svh)}
+  .headline p {font-size: 1rem; line-height: 1.32; margin-block: 10px}
   .action {padding: 10px 14px; gap: 12px; font-size: 1rem}
   .panorama {margin-top: 0}
   .street {aspect-ratio: 1.1}
@@ -255,11 +242,10 @@ footer small a {display: inline-block; padding-block: 6px}
   @keyframes rise {from {transform: translateY(125%)}}
   h1>span>span {animation: rise .78s var(--ease) backwards}
   h1>span+span>span {animation-delay: .08s}
-  .arrive h2,.window,.arrive figure,.arrive .benefits>div,.arrive .estimate,.arrive fieldset {
+  .arrive h2,.arrive h2+p,.window,.arrive figure,.arrive .benefits>div,.arrive .estimate,.arrive fieldset {
     animation: lift .65s var(--ease) backwards;
   }
-  .arrive figure,.arrive .benefits>div:nth-child(2) {animation-delay: .07s}
-  .arrive .benefits>div:nth-child(3) {animation-delay: .14s}
+  .arrive h2+p,.arrive figure,.arrive .benefits>div:nth-child(2) {animation-delay: .07s}
   .action,.jump svg,#contact svg {transition: transform .25s var(--ease)}
   .comparison>div::after {transition: transform .3s var(--ease)}
   .action:hover {transform: translateY(-2px)}

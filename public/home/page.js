@@ -44,6 +44,7 @@ function rentalComparison() {
     const [rent, instalment, fees] = amounts
     const costs = instalment + fees
     const gap = Math.abs(rent - costs)
+    document.getElementById('rent-needed').textContent = 'RM ' + format(costs)
     title.textContent = rent < costs ? shortfall : rent > costs ? surplus : even
     const monthly = document.getElementById('monthly-result')
     monthly.textContent = 'RM ' + format(gap)
