@@ -13,10 +13,10 @@
 <main>
 <section id="contact" class="enquiry">
 <h1>Property enquiry</h1>
-<p>Tell us about your property in five steps. There’s no obligation to sell.</p>
+<p>Tell us about your property. There’s no obligation to sell.</p>
 <form id="seller" method="post" action="/api/enquiry">
 <div id="step" tabindex="-1">Loading questions…</div>
-<progress max="5" value="1" aria-label="Form progress"></progress>
+<div id="progress" role="progressbar" aria-label="Form progress" aria-valuenow="0"></div>
 <div id="questions"></div>
 <div id="last" hidden>
 <label>Property photos or documents (optional)

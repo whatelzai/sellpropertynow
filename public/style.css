@@ -52,7 +52,9 @@ a.button:hover{transform:translateY(-3px)}
 #seller{max-width:720px;margin:auto;background:#faf9f4;color:#122e4b;text-align:left;padding:clamp(20px,4vw,48px);border-radius:18px}
 #seller [hidden]{display:none}
 #step{font:normal clamp(23px,3vw,32px) Georgia;scroll-margin:40px;outline:none}
-progress{width:100%;accent-color:#7248cc;height:10px}
+#progress{height:3px;margin:16px 0 24px;background:#e0dfe7;border-radius:3px;overflow:hidden}
+#progress::before{content:"";display:block;height:100%;background:#7248cc;transform:scaleX(var(--filled,0));transform-origin:left}
+@media(prefers-reduced-motion:no-preference){#progress::before{transition:transform .3s ease-out}}
 #questions{display:grid;gap:18px;margin:20px 0}
 #seller label{font-size:16px;font-weight:600;min-width:0}
 #seller input:not([type=checkbox],[type=hidden]),select,textarea{display:block;font:normal 16px Arial;color:#122e4b;width:100%;border:1px solid #98aabd;border-radius:7px;background:white;padding:13px;margin-top:6px}

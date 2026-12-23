@@ -8,11 +8,19 @@ const consent=form.querySelector('[type=checkbox]')
 const message=document.querySelector('#message')
 let page=0, groups=[]
 const fields={}
+const progress=form.querySelector('#progress')
+function updateProgress(){
+  const required=Object.entries(fields).filter(([key])=>key!=='rent'||fields.occupancy.value==='Tenanted')
+  const completed=required.filter(([,field])=>field.value.trim() && field.validity.valid).length
+  const fraction=(completed+Number(consent.checked))/(required.length+1)
+  progress.style.setProperty('--filled',fraction)
+  progress.setAttribute('aria-valuenow',Math.round(fraction*100))
+}
+form.addEventListener('input',updateProgress)
 function show(index,focus=true){
   page=index
   const final=page===groups.length-1
-  step.textContent='Step '+(page+1)+' of '+groups.length+' · '+groups[page][0]
-  form.querySelector('progress').value=page+1
+  step.textContent=groups[page][0]
   for(const [i,[,items]] of groups.entries()){
     for(const [key] of items){
       const field=fields[key]
@@ -25,6 +33,7 @@ function show(index,focus=true){
   submit.textContent=final?'Send enquiry':'Continue →'
   submit.disabled=false
   message.textContent=''
+  updateProgress()
   if(focus) step.focus()
 }
 fetch('/questions.json').then(r=>r.json()).then(data=>{
