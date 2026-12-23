@@ -35,6 +35,9 @@ for (const routes of [homes, forms]) {
       }
       const enquiries = anchors.filter(href => Object.values(forms).includes(href))
       assert.deepEqual(new Set(enquiries), new Set([forms[locale]]))
+      for (const href of anchors.filter(href => href.startsWith('#'))) {
+        assert.ok(html.includes('id="' + href.slice(1) + '"'), 'Missing destination for ' + href)
+      }
       const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
       const schemas = scripts.filter(([, tag]) => attributes(tag).type === 'application/ld+json')
       assert.ok(schemas.length, 'Missing JSON-LD')
@@ -42,6 +45,25 @@ for (const routes of [homes, forms]) {
     })
   }
 }
+
+test('the rent comparison is separate from lead intake in both languages', () => {
+  for (const [locale, path] of Object.entries(homes)) {
+    const html = read(path === '/' ? 'index.html' : 'ms/index.html')
+    const rental = html.match(/<section id="rental"[\s\S]*?<\/section>/)[0]
+    assert.doesNotMatch(rental, /<form\b/)
+    const inputs = rental.match(/<input\b[^>]*>/g).map(attributes)
+    assert.deepEqual(inputs.map(input => input.id), ['monthly-rent', 'monthly-instalment', 'monthly-fees'])
+    for (const input of inputs) {
+      assert.ok(rental.includes('for="' + input.id + '"'))
+      assert.equal(input.inputmode, 'decimal')
+      assert.equal(input.autocomplete, 'off')
+    }
+    assert.ok(rental.includes('href="' + forms[locale] + '"'))
+    const [rent, payment, fees] = inputs.map(input => Number(input.value.replaceAll(',', '')))
+    const fallback = rental.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
+    assert.ok(fallback.includes('RM ' + (payment + fees - rent).toLocaleString('en-MY')))
+  }
+})
 
 test('sitemap contains each canonical public URL once', () => {
   const urls = Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1].trim())

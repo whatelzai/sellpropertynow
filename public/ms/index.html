@@ -69,8 +69,9 @@
       SellPropertyNow
     </a>
     <nav aria-label="Menu utama">
+      <a href="#situation">Bila nak jual?</a>
+      <a href="#rental">Kalkulator sewa</a>
       <a href="#why">Kenapa jual terus?</a>
-      <a href="#prepare">Persediaan</a>
       <a href="#questions">Soalan lazim</a>
     </nav>
     <div class="links">
@@ -81,26 +82,51 @@
   <main id="main">
     <section class="hero">
       <div class="headline">
-        <h1><span><span>Jual rumah</span></span> <span><span>tanpa iklan.</span></span></h1>
-        <p>Kami membeli rumah terus daripada pemilik di Kuala Lumpur dan Selangor.</p>
-        <a class="action" href="/ms/enquiry">Isi borang <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
+        <h1><span><span>Perlu jual</span></span> <span><span>rumah segera?</span></span></h1>
+        <p>Kami membeli rumah di Kuala Lumpur dan Selangor. Bincangkan harga dan tarikh serah kunci terus dengan kami.</p>
+        <a class="action" href="/ms/enquiry">Isi borang jual rumah <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
       </div>
       <div class="panorama">
         <img src="/home/skyline.webp" width="1983" height="793" fetchpriority="high" alt="Ilustrasi rumah teres berlatarbelakangkan bandar raya Kuala Lumpur.">
       </div>
     </section>
 
-    <section id="situation">
+    <section id="situation" aria-labelledby="situation-title">
+      <div class="situation-intro">
+        <h2 id="situation-title">Apa yang berubah?</h2>
+        <p>Beritahu kami apa yang penting bagi anda dalam urusan jualan ini. Anda boleh merahsiakan sebab anda ingin menjual rumah.</p>
+        <a class="jump" href="#rental">Sewa tak cukup? Semak kiraan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v21m-9-9 9 9 9-9"/></svg></a>
+      </div>
       <div class="stories">
-        <h2>Masa untuk jual rumah?</h2>
-        <div>
-          <h3>Menjual rumah milik bersama selepas perceraian?</h3>
-          <p>Pasukan kami boleh membincangkan harga dan tempoh jualan dengan anda. Kedua-dua pemilik boleh meneliti butirannya sebelum memutuskan sama ada mahu menjual rumah tersebut.</p>
-        </div>
-        <div>
-          <h3>Pendapatan anda berubah?</h3>
-          <p>Jika kehilangan pekerjaan menyukarkan anda membayar ansuran rumah, beritahu kami bila anda ingin menjualnya. Kita boleh bincangkan sama ada jualan terus sesuai dengan rancangan anda.</p>
-        </div>
+        <details open>
+          <summary>Hilang kerja dan risau tentang ansuran rumah?</summary>
+          <p>Jika anda diberhentikan kerja, anda boleh menghubungi kami sebelum mengiklankan rumah. Beritahu kami bila anda ingin menjualnya supaya kita boleh bincangkan tempoh yang sesuai.</p>
+        </details>
+        <details>
+          <summary>Bayaran hutang semakin membebankan?</summary>
+          <p>Anda boleh bandingkan harga jualan dengan baki pinjaman rumah. Kita boleh bincangkan anggaran harga tanpa perlu menyenaraikan hutang lain.</p>
+        </details>
+        <details>
+          <summary>Masih menanggung kos rumah kosong atau pusaka?</summary>
+          <p>Rumah yang kosong tetap perlu dijaga. Kami boleh mencadangkan harga dan tarikh serah kunci untuk anda pertimbangkan bersama pemilik atau waris lain.</p>
+        </details>
+        <details>
+          <summary>Terima surat bank atau notis lelong?</summary>
+          <p>Hubungi bank anda segera untuk menyemak tarikh akhir dan pilihan yang ada. Maklumkan tarikhnya kepada kami supaya kita boleh bincangkan tempoh jualan. Mengisi borang ini tidak akan menghentikan lelongan.</p>
+        </details>
+        <details>
+          <summary>Rumah terbiar atau perlu pembaikan besar?</summary>
+          <p>Kami boleh menilai keadaan semasa rumah sebelum anda mengeluarkan wang untuk membaikinya. Jika ada, sertakan gambar kerosakan dalam borang.</p>
+        </details>
+        <details>
+          <summary>Bakal bersara, berhijrah atau berpindah ke rumah yang lebih kecil?</summary>
+          <p>Kongsikan tarikh anda merancang untuk berpindah. Kita boleh bincangkan tarikh serah kunci yang sesuai sebelum anda membuat keputusan.</p>
+        </details>
+        <details>
+          <summary>Bercerai atau perlu menampung perbelanjaan besar?</summary>
+          <p>Jika anda sedang melalui perceraian atau perlu membiayai rawatan atau pengajian, kita boleh tumpukan pada harga dan tempoh jualan. Tulis “Peribadi” dalam borang jika anda ingin merahsiakan sebabnya.</p>
+        </details>
+        <a class="jump" href="/ms/enquiry">Bincangkan jualan terus <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
       </div>
       <div class="prints">
         <img src="/home/gate.webp" width="960" height="640" loading="lazy" alt="Pagar biru dihiasi bunga kertas.">
@@ -108,24 +134,63 @@
       </div>
     </section>
 
+    <section id="rental" aria-labelledby="rental-title">
+      <div>
+        <h2 id="rental-title">Sewa cukup untuk bayar ansuran?</h2>
+        <div id="rent-fields" hidden>
+          <p id="rent-help">Gantikan angka contoh dengan jumlah bulanan anda dalam RM. Hanya angka ini digunakan dalam kiraan dan semuanya kekal pada peranti anda.</p>
+          <fieldset aria-describedby="rent-help">
+            <legend>Jumlah bulanan dalam ringgit Malaysia</legend>
+            <label for="monthly-rent">Sewa diterima
+              <input id="monthly-rent" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="1,800">
+            </label>
+            <label for="monthly-instalment">Ansuran pinjaman rumah
+              <input id="monthly-instalment" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="2,200">
+            </label>
+            <label for="monthly-fees">Yuran penyelenggaraan
+              <input id="monthly-fees" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="200">
+            </label>
+          </fieldset>
+          <p role="alert" id="rent-error" hidden>Masukkan jumlah antara 0 hingga 999,999.99 dalam setiap ruangan. Masukkan 0 jika tiada.</p>
+          <button type="button" id="rent-reset">Guna semula contoh</button>
+        </div>
+        <noscript><p>Contohnya, jika sewa RM 1,800, ansuran RM 2,200 dan yuran penyelenggaraan RM 200, anda perlu menambah RM 600 setiap bulan.</p></noscript>
+      </div>
+      <div class="estimate">
+        <div id="rent-numbers" hidden>
+          <div role="status" aria-atomic="true">
+            <h3 id="balance-title">Kekurangan bulanan</h3>
+            <div id="monthly-result"></div>
+            <p><b id="yearly-result"></b> setahun jika jumlah ini kekal</p>
+          </div>
+          <div class="comparison">
+            <div>Sewa <span id="rent-amount"></span></div>
+            <div>Ansuran dan yuran <span id="cost-amount"></span></div>
+          </div>
+        </div>
+        <p>Terpaksa menambah wang sendiri setiap bulan? Anda boleh berbincang dengan kami sebelum penyewa berpindah. Kita boleh semak baki tempoh sewaan dan tarikh serah kunci.</p>
+        <a class="jump" href="/ms/enquiry">Bincangkan rumah sewa saya <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
+      </div>
+    </section>
+
     <section id="why">
       <div class="intro">
         <h2>Kenapa jual <span>terus?</span></h2>
-        <p>Berbincang terus dengan pasukan kami tentang harga yang anda harapkan, tarikh serah kunci dan syarat jualan yang penting bagi anda.</p>
+        <p>Berbincang terus dengan bakal pembeli rumah anda. Ketahui bagaimana lokasi, keadaan rumah dan sewaan semasa mempengaruhi harga yang kami pertimbangkan.</p>
         <a class="jump" href="#prepare">Semak senarai persediaan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v21m-9-9 9 9 9-9"/></svg></a>
       </div>
       <div class="benefits">
         <div>
-          <h3>Jaga privasi anda</h3>
-          <p>Anda boleh berbincang dengan kami tanpa menyiarkan alamat atau gambar rumah di internet dan tanpa membuka rumah untuk lawatan umum.</p>
+          <h3>Jual tanpa iklan</h3>
+          <p>Anda boleh berurusan terus dengan kami tanpa melantik ejen, menyiarkan alamat rumah atau mengadakan sesi lawatan terbuka.</p>
         </div>
         <div>
-          <h3>Rancang masa untuk berpindah</h3>
-          <p>Perlukan masa untuk mencari kediaman baharu? Kita boleh bincangkan tarikh serah kunci yang sesuai untuk kedua-dua pihak sebelum anda bersetuju untuk menjual.</p>
+          <h3>Tentukan tarikh serah kunci</h3>
+          <p>Perlukan masa untuk berpindah atau berbincang dengan penyewa? Kita boleh cari tarikh yang sesuai sebelum anda bersetuju untuk menjual.</p>
         </div>
         <div>
-          <h3>Bandingkan pilihan anda</h3>
-          <p>Jika anda menerima tawaran, bandingkan harganya dengan anggaran nilai rumah anda. Keputusan untuk menjual di tangan anda.</p>
+          <h3>Pertimbangkan tawaran dahulu</h3>
+          <p>Bandingkan sebarang tawaran dengan anggaran nilai rumah anda. Anda boleh bertanya, berbincang dengan pemilik lain atau memilih untuk menyimpan rumah tersebut.</p>
         </div>
       </div>
     </section>
@@ -178,7 +243,7 @@
     </section>
     <section id="contact">
       <a href="/ms/enquiry">
-        <p>Kongsikan maklumat hartanah anda. Wakil kami akan menghubungi anda untuk membincangkan pilihan jualan. Anda tidak terikat untuk menjual.</p>
+        <p>Kongsikan maklumat rumah dan bila anda ingin menjualnya. Pasukan kami akan menyemak butiran itu dan menghubungi anda untuk membincangkan harga dan tempoh jualan. Anda tidak terikat untuk menjual.</p>
         <h2>Isi borang <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></h2>
       </a>
     </section>

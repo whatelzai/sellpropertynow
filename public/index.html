@@ -69,9 +69,10 @@
       SellPropertyNow
     </a>
     <nav aria-label="Main">
+      <a href="#situation">When to sell</a>
+      <a href="#rental">Rent calculator</a>
       <a href="#why">Why sell directly?</a>
-      <a href="#prepare">What to prepare</a>
-      <a href="#questions">Seller FAQs</a>
+      <a href="#questions">FAQs</a>
     </nav>
     <div class="links">
       <a class="language" href="/ms" lang="ms" hreflang="ms-MY" aria-label="Bahasa Melayu"><span>Bahasa Melayu</span><abbr>BM</abbr></a>
@@ -81,26 +82,51 @@
   <main id="main">
     <section class="hero">
       <div class="headline">
-        <h1><span><span>Sell your home</span></span> <span><span>without a listing.</span></span></h1>
-        <p>We buy homes directly from owners in Kuala Lumpur and Selangor.</p>
-        <a class="action" href="/enquiry">Start your enquiry <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
+        <h1><span><span>Need to sell</span></span> <span><span>your home soon?</span></span></h1>
+        <p>We buy homes directly in Kuala Lumpur and Selangor. Discuss price and timing in private.</p>
+        <a class="action" href="/enquiry">Start a private enquiry <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
       </div>
       <div class="panorama">
         <img src="/home/skyline.webp" width="1983" height="793" fetchpriority="high" alt="Illustrated terrace houses on a leafy street with the Kuala Lumpur skyline beyond.">
       </div>
     </section>
 
-    <section id="situation">
+    <section id="situation" aria-labelledby="situation-title">
+      <div class="situation-intro">
+        <h2 id="situation-title">What’s changed?</h2>
+        <p>Tell us what you need from a sale. You can keep the reasons behind it private.</p>
+        <a class="jump" href="#rental">Rent falling short? Check the figures <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v21m-9-9 9 9 9-9"/></svg></a>
+      </div>
       <div class="stories">
-        <h2>Is it time to sell?</h2>
-        <div>
-          <h3>Selling a shared home during a divorce?</h3>
-          <p>Our team can discuss a potential price and timeline for your home. Both owners can review the details before deciding whether to sell.</p>
-        </div>
-        <div>
-          <h3>Facing a change in income?</h3>
-          <p>If a job loss has made your home loan harder to manage, tell us when you would like to sell. We’ll discuss whether a direct sale could fit your plans.</p>
-        </div>
+        <details open>
+          <summary>Lost your job and worried about your home loan?</summary>
+          <p>If you’ve been retrenched, you can speak to us before putting your home on the market. Tell us when you’d like to sell so we can discuss whether that’s possible.</p>
+        </details>
+        <details>
+          <summary>Finding it harder to keep up with debt?</summary>
+          <p>We can discuss a possible price so you can compare it with your outstanding home loan. You don’t need to list your other debts.</p>
+        </details>
+        <details>
+          <summary>Paying to maintain an empty or inherited home?</summary>
+          <p>An empty home still needs upkeep. We can discuss a price and handover date for you to consider with the other owners or heirs.</p>
+        </details>
+        <details>
+          <summary>Received a bank letter or auction notice?</summary>
+          <p>Contact your bank promptly to confirm the deadline and your options. Tell our team the date so we can discuss what’s realistic. An enquiry with us won’t stop an auction.</p>
+        </details>
+        <details>
+          <summary>Is the house run-down or in need of repairs?</summary>
+          <p>You can ask us to review the property as it stands before spending money on repairs. If you have photos, you can include them in your enquiry.</p>
+        </details>
+        <details>
+          <summary>Retiring, moving abroad or downsizing?</summary>
+          <p>If you’ve booked a flight or found a smaller home, tell us when you plan to move. We can discuss a date for handing over the keys before you commit.</p>
+        </details>
+        <details>
+          <summary>Selling after a divorce or to cover a major expense?</summary>
+          <p>We can focus on price and timing, whether you’re dividing a shared home or covering medical or education costs. You can enter “Private” as your reason for selling.</p>
+        </details>
+        <a class="jump" href="/enquiry">Discuss a direct sale <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
       </div>
       <div class="prints">
         <img src="/home/gate.webp" width="960" height="640" loading="lazy" alt="A blue garden gate framed by bougainvillea.">
@@ -108,24 +134,63 @@
       </div>
     </section>
 
+    <section id="rental" aria-labelledby="rental-title">
+      <div>
+        <h2 id="rental-title">Does rent cover your instalment?</h2>
+        <div id="rent-fields" hidden>
+          <p id="rent-help">Replace the example with your monthly amounts in RM. This comparison uses only these figures, which stay on your device.</p>
+          <fieldset aria-describedby="rent-help">
+            <legend>Monthly amounts in Malaysian ringgit</legend>
+            <label for="monthly-rent">Rent received
+              <input id="monthly-rent" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="1,800">
+            </label>
+            <label for="monthly-instalment">Home loan instalment
+              <input id="monthly-instalment" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="2,200">
+            </label>
+            <label for="monthly-fees">Maintenance fee
+              <input id="monthly-fees" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="200">
+            </label>
+          </fieldset>
+          <p role="alert" id="rent-error" hidden>Enter an amount from 0 to 999,999.99 in each field. Use 0 if a cost doesn’t apply.</p>
+          <button type="button" id="rent-reset">Reset example</button>
+        </div>
+        <noscript><p>For example, RM 1,800 in rent less a RM 2,200 instalment and RM 200 in maintenance leaves a monthly shortfall of RM 600.</p></noscript>
+      </div>
+      <div class="estimate">
+        <div id="rent-numbers" hidden>
+          <div role="status" aria-atomic="true">
+            <h3 id="balance-title">Monthly shortfall</h3>
+            <div id="monthly-result"></div>
+            <p><b id="yearly-result"></b> a year at these amounts</p>
+          </div>
+          <div class="comparison">
+            <div>Rent <span id="rent-amount"></span></div>
+            <div>Instalment and fees <span id="cost-amount"></span></div>
+          </div>
+        </div>
+        <p>Paying the difference out of pocket? You can discuss a sale before your tenant moves out. We’ll review the remaining tenancy and a possible handover date with you.</p>
+        <a class="jump" href="/enquiry">Discuss selling my rental <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
+      </div>
+    </section>
+
     <section id="why">
       <div class="intro">
         <h2>Why sell <span>directly?</span></h2>
-        <p>Speak directly with our team about your asking price, preferred handover date and any conditions that matter to you.</p>
+        <p>You’ll speak directly with our buying team. Ask how your home’s location and condition affect the price we’d consider.</p>
         <a class="jump" href="#prepare">What to have ready <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v21m-9-9 9 9 9-9"/></svg></a>
       </div>
       <div class="benefits">
         <div>
-          <h3>Keep your enquiry private</h3>
-          <p>You can discuss a sale without publishing your address, posting photos online or holding an open house.</p>
+          <h3>Skip the public listing</h3>
+          <p>Speak to us without appointing an agent, advertising your address or hosting an open house.</p>
         </div>
         <div>
-          <h3>Plan your move</h3>
-          <p>If you need time to find your next home, we can discuss a handover date that works for both sides before you commit.</p>
+          <h3>Agree on a handover date</h3>
+          <p>Need time to move out or make arrangements with a tenant? Discuss the dates with us before deciding whether to sell.</p>
         </div>
         <div>
-          <h3>Compare your options</h3>
-          <p>Review any offer against your own valuation and other options. You decide whether to proceed.</p>
+          <h3>Take time to decide</h3>
+          <p>Compare any offer with your own valuation. You can ask questions, discuss the terms with other owners or decide to keep your home.</p>
         </div>
       </div>
     </section>
@@ -178,7 +243,7 @@
     </section>
     <section id="contact">
       <a href="/enquiry">
-        <p>Send us your property details. A member of our team will contact you to discuss a possible sale. There’s no obligation to sell.</p>
+        <p>Tell us about your home and when you’d like to sell. Our team will review the details and contact you to discuss price and timing. There’s no obligation to sell.</p>
         <h2>Enquire <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></h2>
       </a>
     </section>

@@ -37,7 +37,7 @@ h3 {font: 500 var(--lead)/1.2 Jost, Arial, sans-serif; letter-spacing: -.02em}
 p {max-width: 43ch; text-wrap: pretty}
 img {display: block; width: 100%; height: auto}
 a {color: inherit; text-decoration: none}
-:is(a,input,summary):focus-visible {outline: 3px solid currentColor; outline-offset: 4px}
+:is(a,input,summary,button):focus-visible {outline: 3px solid currentColor; outline-offset: 4px}
 .skip,legend {position: absolute; clip-path: inset(100%)}
 .skip {left: var(--gutter)}
 .skip:focus {clip-path: none; top: .5rem; z-index: 5; padding: 1rem; background: var(--paper)}
@@ -46,7 +46,7 @@ header,footer {justify-content: space-between; padding: 22px var(--gutter); font
 header {position: relative; z-index: 2}
 .brand {min-height: 44px; gap: 9px; font-size: 24px; font-weight: 600; letter-spacing: -.045em}
 .brand svg {color: var(--blue); width: 30px}
-nav {gap: 3vw}
+nav {gap: clamp(18px,2.3vw,50px)}
 nav a,.jump {padding-block: 10px; font-weight: 500}
 .links {display: flex; gap: clamp(16px, 2.5vw, 48px); align-items: center}
 .language {display: grid; min-width: 44px; min-height: 44px; place-content: center}
@@ -69,16 +69,61 @@ h1>span>span {display: block}
   background: var(--ink);
   color: var(--paper);
   display: grid;
-  grid-template-columns: 59fr 41fr;
-  align-items: center;
-  padding: clamp(90px,9vw,185px) var(--gutter);
+  grid-template-columns: 40fr 53fr;
+  grid-template-rows: auto 1fr;
+  gap: 38px 7vw;
+  padding: clamp(72px,7vw,142px) var(--gutter);
 }
-.stories>div {margin-top: clamp(38px,4vw,80px); margin-left: 5vw}
-.stories>div+div {margin-left: 10vw}
-.stories p,.benefits p {margin-top: 14px; color: var(--pale)}
-.prints {display: grid; gap: clamp(15px,1.8vw,34px)}
-.prints img {width: 76%}
-.prints img:first-child {justify-self: end}
+.situation-intro {padding-top: 12px}
+.situation-intro p {margin: 24px 0 8px; color: var(--pale); max-width: 36ch}
+#situation .jump,#rental .jump {width: fit-content; min-height: 44px}
+#situation .jump {color: #b5dfff}
+.stories {grid-area: 1 / 2 / 3 / 3}
+.stories summary {font-size: clamp(20px,1.55vw + 2px,26px); padding-block: 16px}
+.stories summary::after,.stories summary:is(:hover,:focus-visible),.stories details[open] summary {color: #b5dfff}
+.stories p {color: var(--pale); max-width: 52ch; padding: 0 28px 18px 0}
+.stories .jump {margin-top: 14px}
+.prints {display: grid; grid-template-columns: 1fr 1fr; gap: 1.25vw; align-self: center}
+.prints img {aspect-ratio: 4/5; object-fit: cover}
+.prints img:last-child {margin-top: 3vw}
+#rental {
+  padding: clamp(62px,6vw,128px) var(--gutter);
+  background: var(--sky);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10vw;
+  font-variant-numeric: tabular-nums;
+}
+#rental h2 {text-wrap: balance}
+#rent-help,#rental noscript p {margin-top: 22px}
+#rental fieldset {max-width: 490px}
+#rental label {justify-content: space-between; padding-block: 6px; min-height: 58px}
+#rental input {
+  color: var(--ink);
+  background: white;
+  border: none;
+  width: clamp(124px,12vw,175px);
+  height: 46px;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font: inherit;
+  text-align: right;
+}
+#rental input[aria-invalid=true] {outline: 2px solid #962d2d}
+#rent-error {margin-top: 8px; color: #842020}
+#rent-reset {font: inherit; color: var(--blue); background: none; border: none; padding: 10px 0; cursor: pointer}
+#rent-reset:hover {text-decoration: underline; text-underline-offset: .2em}
+.estimate {min-width: 0; container-type: inline-size}
+#monthly-result {font: 500 var(--head)/1.2 var(--display); letter-spacing: -.04em; margin: 8px 0; overflow-wrap: anywhere; color: var(--blue)}
+#monthly-result[data-long] {font-size: min(var(--head),11cqi)}
+#yearly-result {font-weight: 600}
+.comparison {margin: 26px 0 32px; display: grid; gap: 16px}
+.comparison>div {display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: end}
+.comparison span {font-weight: 500}
+.comparison>div::after {content: ""; grid-column: 1/-1; background: var(--blue); height: 10px; transform-origin: left; transform: scaleX(var(--amount))}
+.comparison>div+div::after {background: var(--ink)}
+#rental .jump {margin-top: 14px; color: var(--blue)}
 #why {display: grid; grid-template-columns: 1fr 1fr; background: var(--paper)}
 .intro {
   padding: 7vw var(--gutter);
@@ -92,6 +137,7 @@ h1>span>span {display: block}
 .intro p {margin: 4vw 0 18px; max-width: 37ch}
 .intro .jump {color: var(--blue)}
 .benefits {color: var(--paper); display: grid}
+.benefits p {margin-top: 14px; color: var(--pale)}
 .benefits>div {padding: clamp(45px,4vw,90px) var(--gutter); background: var(--night)}
 .benefits>div:nth-child(2) {background: var(--ink)}
 #prepare {padding: 8vw var(--gutter); background: var(--sky)}
@@ -161,9 +207,8 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   .brand svg {width: 26px}
   .language abbr {display: inline}
   .language span {display: none}
-  .stories>div {margin-left: 2vw}
-  .stories>div+div {margin-left: 4vw}
-  .prints img {width: 88%}
+  #situation,#rental {column-gap: 5vw}
+  .prints img {aspect-ratio: 3/5}
   .postcard {padding: 5vw 4vw; gap: 4vw}
 }
 @media(max-width: 890px) {
@@ -172,9 +217,10 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   h1 {font-size: 9.2vw}
   .panorama {margin-top: -8vw}
   .panorama img {width: 125%; max-width: none; margin-left: -13%}
-  .stories p {max-width: 33ch}
-  .stories>div,.stories>div+div {margin-left: 0}
-  .prints img {width: 95%; aspect-ratio: 1.15; object-fit: cover}
+  .stories p {padding-right: 12px}
+  .prints {grid-template-columns: 1fr; gap: 16px; align-self: start}
+  .prints img {width: 88%; aspect-ratio: 1.35}
+  .prints img:last-child {justify-self: end; margin-top: 0}
   .intro h2 {font-size: 6.6vw}
   .postcard {grid-template-columns: 1.25fr 1fr}
   .postcard h2 {font-size: 4.2vw}
@@ -192,15 +238,19 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   .action {font-size: 17px; padding: 14px 23px}
   .panorama {margin-top: -5vw}
   .panorama img {width: 204%; margin-left: -70%}
-  #situation,#why,.postcard,#questions {grid-template-columns: 1fr}
+  #situation,#rental,#why,.postcard,#questions {grid-template-columns: 1fr}
   #questions {gap: 20px}
-  #situation {padding-block: 68px; gap: 38px}
-  .stories p {max-width: 41ch}
-  .stories>div {margin-top: 32px}
-  .stories p,.benefits p {margin-top: 10px}
+  #situation {padding-block: 48px; gap: 20px}
+  .situation-intro p {margin-top: 16px}
+  .stories {grid-area: auto}
+  .stories summary {padding-block: 14px}
+  .benefits p {margin-top: 10px}
   .prints {grid-template-columns: 1fr 1fr; gap: 12px}
-  .prints img {width: 100%}
+  .prints img {width: 100%; aspect-ratio: 1.15}
   .prints img:last-child {margin-top: 30px}
+  #rental {gap: 20px; padding-block: 50px}
+  #rental h2 {font-size: min(var(--head),9.4vw)}
+  .comparison {margin-block: 20px 24px}
   .intro {padding-block: 55px}
   .intro h2 {font-size: 12.5vw}
   .intro p {margin-top: 26px}
@@ -237,6 +287,7 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   .arrive :is(p,img,.jump) {animation-delay: .075s}
   .arrive :is(img+img,label) {animation-delay: .15s}
   .action,.jump svg,#contact svg {transition:transform .25s var(--ease)}
+  .comparison>div::after {transition:transform .3s var(--ease)}
   .action:hover {transform:translateY(-3px)}
   .action:active {transform:scale(.98)}
   .jump:hover svg,#contact a:hover svg {transform:translate(3px,-3px)}
