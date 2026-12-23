@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none"
+     stroke="#102c3a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="coin">
+      <circle r="23" fill="#e08a37"/>
+      <circle cy="-2" r="20" fill="#ffcc57" stroke="none"/>
+      <path d="M-15 0A15 15 0 0 1 0-15" stroke="#fff5d8" stroke-width="4"/>
+      <path d="M15 1A15 15 0 0 1 1 15" stroke="#e08a37" stroke-width="4"/>
+      <path d="M1-5v10" stroke-width="4"/>
+    </g>
+    <g id="bundle">
+      <path d="M6 117v19l47 27 114-28v-19" fill="#a4d57c"/>
+      <path d="M53 143v20l114-28v-19" fill="#529356"/>
+      <path d="m15 131 29 17m18 3 94-23" stroke-width="3.5"/>
+      <path d="m6 117 112-26 49 25-114 27z" fill="#78bd59"/>
+      <path d="M30 117q8-1 8-4l70-16q4 3 12 2l23 12q-7 2-6 6l-72 17q-5-3-12-2z"
+            stroke-width="3.5" fill="#a4d57c"/>
+      <path d="M56 117q0-6 13-9t26 1q10 5-3 10t-28 3q-8-1-8-5Z" fill="#78bd59" stroke-width="3.5"/>
+      <path d="m74 101 49 25v20l-23 6v-20l-49-26z" fill="#fff5d8" stroke-width="4"/>
+      <path d="m100 132 23-6v20l-23 6Z" fill="#e9bc77" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <!-- Rising arrow -->
+  <g transform="translate(0 1) scale(.92 .92)">
+  <path d="m8 105 50-66 31 23 34-38-14-9 57-10-10 56-13-13-50 51-31-24-43 43z" fill="#78bd59"/>
+  <path d="m16 111 46-45 30 23 52-49 11 12 3-17-3 21-12-12-50 51-31-23-43 42z"
+        fill="#509758" stroke="none"/>
+  <path d="m36 83 24-33 14 11m60-44 21-4" stroke="#d6edab" stroke-width="4"/>
+  </g>
+
+  <!-- Folded wallet and its contents -->
+  <path d="M144 111V82q0-13 14-16l94-17q11-2 11 13v46Z" fill="#587e9c"/>
+  <path d="m154 88 106-26v44H154z" fill="#102c3a"/>
+  <use href="#coin" transform="translate(263 76) rotate(22)"/>
+  <g transform="rotate(-7 213 58)">
+    <path d="M212 7q18 15 45 17v20q0 43-45 65-45-22-45-65V24q27-2 45-17Z" fill="#c4deec"/>
+    <path d="M212 19q16 11 35 14v11q0 35-35 54-35-19-35-54V33q19-3 35-14Z" fill="#78bd59" stroke-width="3.5"/>
+    <path d="M212 22q15 10 33 13v9q0 34-33 51Z" stroke="none" fill="#559c55"/>
+    <path d="m188 54 9-8 11 12 21-23 9 9-30 32z" fill="#fff5d8" stroke-width="4"/>
+  </g>
+  <path d="M144 81q0 11 13 11h111q13 0 13 13v57q0 15-15 15H160q-16 0-16-16z" fill="#587e9c"/>
+  <path d="M147 149q0 13 14 13h117q0 12-12 12H160q-13 0-13-13z" fill="#365873" stroke="none"/>
+  <path d="M157 102h108" stroke="#c4deec" stroke-width="4"/>
+  <path d="M284 116h-31a15 15 0 0 0 0 30h28q6 0 6-6v-19q0-5-3-5z" fill="#c4deec"/>
+  <circle cx="254" cy="131" r="6" fill="#ffcc57" stroke-width="3.5"/>
+
+  <use href="#bundle" transform="translate(0 30)"/>
+  <use href="#bundle" transform="translate(4 7) rotate(3 88 117)"/>
+
+  <!-- Loose change -->
+  <use href="#coin" transform="translate(186 160) rotate(17) scale(1.2)"/>
+  <use href="#coin" transform="translate(229 172) rotate(-16)"/>
+  <path d="M256 175v9c0 12 40 12 40 0v-9" fill="#e08a37" stroke-width="4"/>
+  <ellipse cx="276" cy="175" rx="20" ry="7" fill="#ffcc57" stroke-width="4"/>
+</svg>

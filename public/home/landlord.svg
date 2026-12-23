@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none" stroke="#102c3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Jacket and collar -->
+  <path fill="#587e9c" d="M9 196q3-36 22-49 14-10 41-14l38-4q38 7 47 27 6 14 8 40Z"/>
+  <path fill="#355670" stroke="none" d="M132 146q19 13 18 48h13q-3-35-15-41l-18-13Zm-72 3-25 45h51Z"/>
+  <path fill="#fac7a1" d="m71 112-3 26 25 20 20-20-3-27Z"/>
+  <path stroke="none" fill="#dc926b" d="m74 120 1 10q14 16 35 8l-1-15Z"/>
+  <path fill="#fff" d="m67 137 25 13 22-16 4 16-12 46H83l-22-43Z"/>
+  <path fill="#e08a37" d="m85 148 14-1 5 11-7 9 8 29H87l3-29-8-9Z"/>
+  <path d="m90 167 7-1"/>
+  <path fill="#fff" d="m68 129 25 20-14 16-21-24Zm45 0-20 20 15 14 13-23Z"/>
+  <path fill="#769fba" d="m66 132 21 64-40-34 11-7-17-6Zm50-1-12 65 31-36-13-6 13-9Z"/>
+  <path d="m141 180 2 15"/>
+
+  <!-- Hair, face and expression -->
+  <path fill="#102c3a" d="M37 92Q13 65 27 36l-10-1q8-12 26-14Q62 1 90 12q22-7 35 10 21 4 12 40l-10 19Z"/>
+  <path fill="#fac7a1" d="M51 58Q76 29 110 30q22 4 23 30 0 11 5 26 8 35-19 46-29 11-59-11-7-5-12-13-16 2-20-13-4-18 14-16Z"/>
+  <path fill="#e7a07a" stroke="none" d="M39 82q8 2 13 10l9 14q21 31 61 22-26 16-61-10-7-5-12-13-22 2-18-19Z"/>
+  <path fill="#102c3a" d="M34 71Q22 44 46 26 62 5 98 9q20 2 32-5 3 14-9 24-16 18-55 18l5 7-19 6-4 24q-8 0-14-12Z"/>
+  <path stroke="#355670" stroke-width="5" d="M45 38q12-19 42-17m-21 9 16-2"/>
+  <path d="M36 89q5-4 9 5M69 61q11 0 17-10m23-2q6 6 15 6" stroke-width="4.5"/>
+  <g fill="#fff" stroke-width="3.5">
+    <ellipse cx="84" cy="80" rx="12" ry="14"/>
+    <ellipse cx="119" cy="75" rx="11" ry="14"/>
+  </g>
+  <g fill="#102c3a" stroke="none">
+    <ellipse cx="89" cy="82" rx="5" ry="7"/>
+    <ellipse cx="124" cy="77" rx="5" ry="7"/>
+    <circle fill="white" cx="90" cy="79" r="1.8"/>
+    <circle fill="white" cx="125" cy="74" r="1.8"/>
+  </g>
+  <path d="m104 79 6 12q0 4-7 5m-10 20q9-13 24-7" stroke-width="3.5"/>
+  <path d="m118 96 5-2m1 5 5-3" stroke="#d8815a" stroke-width="3"/>
+
+  <!-- Palm resting against his cheek -->
+  <path fill="#fac7a1" d="M34 145q8-10 7-19l-4-15q0-9 6-7-1-10 6-8 0-9 7-7 1-9 7-6 4 2 4 15 0 9 6 13 9 6 6 15-2 7-13 12l-6 14Z"/>
+  <path d="M43 104q0 8 3 12m3-20q0 10 4 16m3-23q-1 12 4 19" stroke-width="3.5"/>
+  <path fill="#fff" d="m36 132 31 13-7 15-32-14Z"/>
+  <path fill="#587e9c" d="M6 196q1-18 21-55l40 17-11 38Z"/>
+  <path fill="#749db8" stroke="none" d="m28 144 8 4-19 46H9q3-19 19-50"/>
+  <path d="m48 176-1 2m-2 9-1 2"/>
+
+  <!-- Quarter-turn tap -->
+  <path fill="#c4deec" d="M224 23h16v36h-16Z"/>
+  <path fill="#c4deec" d="M201 9q28 5 61 0 8 1 6 11-1 9-10 6l-16-3q-11 12-21 0l-19 3q-8 1-8-9t7-8Z"/>
+  <path stroke="white" stroke-width="3" d="m201 15 16 1m34 0 9-1"/>
+  <path fill="#c4deec" d="M260 54h32v28h-32Z"/>
+  <path fill="#789aad" stroke="none" d="M264 72h24v8h-24Z"/>
+  <path fill="#c4deec" d="M293 41h3v56h-3q-13-3-13-16V57q0-13 13-16Z"/>
+  <path stroke="white" stroke-width="3" d="M286 64v-8l3-5"/>
+  <path fill="#c4deec" d="M182 91v-6q0-32 28-32h6q15-15 32 0h20v30h-18q-16 19-35 0-8 0-8 8Z"/>
+  <path fill="#789aad" stroke="none" d="M185 87q1-16 20-16h12q19 17 32 0h17v10h-17q-15 18-33 0-9-1-11 7Z"/>
+  <path stroke="#fff" stroke-width="5" d="M192 72q4-12 19-12h7m8-3q6-5 14 0"/>
+  <path fill="#c4deec" d="M215 39q0-4 4-4h27q4 0 4 4v9h-35Zm-36 52q0-3 4-3h25q4 0 4 3v9h-33Z"/>
+
+  <!-- A loose banknote curling away from the spout -->
+  <path fill="#78bd59" d="M174 114q21 6 43-4-4 22 13 41 12 14 8 36-20 12-43 6 3-19-9-34-16-20-12-45Z"/>
+  <path stroke="#315d45" stroke-width="3" d="M182 128q5-1 6-5l13-1q2 4 8 4m-5 53q5 1 6 6l13-2q0-5 7-7"/>
+  <ellipse fill="#b9df80" cx="206" cy="153" rx="12" ry="15" transform="rotate(-32 206 153)" stroke-width="3.5"/>
+  <path d="m204 150 4 6" stroke="#518b46"/>
+
+  <!-- Sweat and drips -->
+  <g fill="#87cce5" stroke-width="3.5">
+    <path d="M148 61q-16-9 4-33 11 31-4 33Z"/>
+    <path d="M164 75q-7-9 11-18-1 23-11 18Z"/>
+    <path d="M249 107q-21 30-2 33 19 0 2-33Z"/>
+    <path d="M264 148q-13 21 0 23 13-2 0-23Z"/>
+    <path d="M161 110q-11 18 0 20 12-2 0-20Z"/>
+  </g>
+  <path stroke="white" stroke-width="3" d="m147 48-1 5m99 72-1 5"/>
+</svg>

@@ -17,10 +17,12 @@
   <meta property="og:title" content="Rent not covering your instalment?">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sellpropertynow.vercel.app/">
-  <meta property="og:image" content="https://sellpropertynow.vercel.app/home/kl-terraces.jpg">
-  <meta property="og:image:alt" content="A street of terrace houses in Kuala Lumpur">
-  <meta property="og:description" content="See how much you pay out of pocket each month. See if we could rent your property now and buy it later.">
-  <meta name="theme-color" content="#f9f9f6">
+  <meta property="og:image" content="https://sellpropertynow.vercel.app/home/rental-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rent not covering your instalment? Options for landlords in Kuala Lumpur and Selangor.">
+  <meta property="og:description" content="Calculate your rental shortfall and find out if we could rent your property now with an option to buy later.">
+  <meta name="theme-color" content="#0a2c40">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -56,10 +58,11 @@
       ]
     }
   </script>
-  <link rel="preload" as="font" type="font/woff2" href="/home/newsreader.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/home/oswald.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/home/jost.woff2" crossorigin>
   <link rel="stylesheet" href="/home/page.css">
   <script defer src="/home/page.js"></script>
+  <script defer src="/seller.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -69,100 +72,88 @@
       SellPropertyNow
     </a>
     <nav aria-label="Main">
-      <a href="#rental">Monthly shortfall</a>
+      <a href="#rental">Rent calculator</a>
       <a href="#why">Your options</a>
-      <a href="#questions">FAQs</a>
+      <a href="#faq">FAQs</a>
     </nav>
     <div class="links">
       <a class="language" href="/ms" lang="ms" hreflang="ms-MY" aria-label="Bahasa Melayu"><span>Bahasa Melayu</span><abbr>BM</abbr></a>
-      <a class="jump" href="/enquiry">Enquire <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></a>
+      <a class="jump" href="#contact">Enquire <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v19m-9-9 9 9 9-9"/></svg></a>
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="headline">
-        <h1><span><span>Rent not covering</span></span> <span><span>your instalment?</span></span></h1>
-        <p>Your tenant pays on time, but you still top up every month. If your home is in KL or Selangor, we could rent it from you with an option to buy later.</p>
-        <a class="action" href="/enquiry">Check my options <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
-        <p class="reply">Our team will reply privately. No obligation.</p>
-      </div>
-      <div class="panorama">
-        <img class="street" src="/home/kl-flats.webp" width="1000" height="667" fetchpriority="high" alt="Apartment blocks with the Kuala Lumpur skyline in the distance.">
-        <img class="window" src="/home/pudu.jpg" width="900" height="1350" alt="Late afternoon light through a café window overlooking Pudu.">
+    <div class="masthead">
+      <p><span>Negative <svg viewBox="0 0 90 76" aria-hidden="true"><path fill="currentColor" d="M1 35 42 1l41 34-6 7-35-29L7 42zm12 7 29-24 29 24v21l-9 7H40V49H28v21H13z"/><path d="M50 50 64 64l21-26" fill="none" stroke="#eaf6fa" stroke-width="15"/><path d="M50 50 64 64l21-26" fill="none" stroke="#479a46" stroke-width="9"/></svg></span> <span>cash flow</span> <span>Property solutions</span></p>
+      <img width="320" height="210" src="/home/shortfall.svg" alt="" fetchpriority="high">
+    </div>
+
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline"><span class="number" aria-hidden="true">1</span> Rent not covering your instalment?</h1>
+      <div class="story">
+        <img src="/home/landlord.svg" width="300" height="200" alt="">
+        <div class="headline">
+          <p>Your tenant pays on time. You still have to top up every month. If your property is in KL or Selangor, we could rent it from you with an option to buy later.</p>
+          <a class="action" href="#contact">Check my options <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v19m-9-9 9 9 9-9"/></svg></a>
+        </div>
       </div>
     </section>
 
     <section id="rental" aria-labelledby="rental-title">
-      <div>
-        <h2 id="rental-title">How much do you top up?</h2>
-        <div id="rent-fields" hidden>
-          <p id="rent-help">Replace the example with your monthly figures in RM. They stay on your device.</p>
-          <fieldset aria-describedby="rent-help">
-            <legend>Monthly amounts in Malaysian ringgit</legend>
-            <label for="monthly-rent">Rent received
-              <input id="monthly-rent" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="1,800">
-            </label>
-            <label for="monthly-instalment">Home loan instalment
-              <input id="monthly-instalment" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="2,200">
-            </label>
-            <label for="monthly-fees">Maintenance fee
-              <input id="monthly-fees" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="200">
-            </label>
-          </fieldset>
-          <p role="alert" id="rent-error" hidden>Enter an amount from 0 to 999,999.99 in each field. Use 0 if a cost doesn’t apply.</p>
-          <button type="button" id="rent-reset">Reset example</button>
-        </div>
-        <noscript><p>For example, RM 1,800 in rent less a RM 2,200 instalment and RM 200 in maintenance leaves a monthly shortfall of RM 600.</p></noscript>
-      </div>
-      <div class="estimate">
-        <div id="rent-numbers" hidden>
-          <div role="status" aria-atomic="true">
-            <h3 id="balance-title">Monthly shortfall</h3>
-            <div id="monthly-result"></div>
-            <p><b id="yearly-result"></b> a year at these amounts</p>
+      <h2 id="rental-title"><span class="number" aria-hidden="true">2</span> How much does that add up to?</h2>
+      <div class="story">
+        <img src="/home/tap.svg" width="300" height="200" alt="" loading="lazy">
+        <div>
+          <div id="rent-fields" hidden>
+            <p id="rent-help">Try your own monthly figures in RM to see the cost over a year. Your figures stay on this device.</p>
+            <fieldset aria-describedby="rent-help">
+              <legend>Monthly amounts in Malaysian ringgit</legend>
+              <label for="monthly-rent">Rent received
+                <input id="monthly-rent" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="1,800">
+              </label>
+              <label for="monthly-instalment">Home loan instalment
+                <input id="monthly-instalment" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="2,200">
+              </label>
+              <label for="monthly-fees">Maintenance fee
+                <input id="monthly-fees" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="rent-error" value="200">
+              </label>
+            </fieldset>
+            <p role="alert" id="rent-error" hidden>Enter an amount from 0 to 999,999.99 in each field. Use 0 if a cost doesn’t apply.</p>
+            <button type="button" id="rent-reset">Reset example</button>
           </div>
-          <div class="comparison">
-            <div>Rent <span id="rent-amount"></span></div>
-            <div>Instalment and fees <span id="cost-amount"></span></div>
-          </div>
-          <p>To cover both the instalment and maintenance, you’d need <strong id="rent-needed"></strong> in monthly rent. This excludes repairs and vacant months.</p>
+          <noscript><p>For example, RM 1,800 in rent less a RM 2,200 instalment and RM 200 in maintenance leaves a monthly shortfall of RM 600.</p></noscript>
         </div>
-        <a class="jump" href="/enquiry">Check my options <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12h21m-9-9 9 9-9 9"/></svg></a>
+        <div class="estimate">
+          <div id="rent-numbers" hidden>
+            <div role="status" aria-atomic="true">
+              <h3 id="balance-title">Monthly shortfall</h3>
+              <div id="monthly-result"></div>
+              <p><b id="yearly-result"></b> a year at these amounts</p>
+            </div>
+            <div class="comparison">
+              <div>Rent <span id="rent-amount"></span></div>
+              <div>Instalment and fees <span id="cost-amount"></span></div>
+            </div>
+            <p>To cover both the instalment and maintenance, you’d need <strong id="rent-needed"></strong> in monthly rent. This excludes repairs and vacant months.</p>
+          </div>
+        </div>
       </div>
+      <a class="jump" href="#contact">Check my options <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v19m-9-9 9 9 9-9"/></svg></a>
     </section>
 
-    <section id="why">
-      <figure>
-        <img src="/home/kl-street.webp" srcset="/home/kl-street-small.webp 760w, /home/kl-street.webp 1380w"
-          sizes="(max-width: 700px) 88vw, (max-width: 1720px) 37vw, 640px" width="1380" height="1280" loading="lazy"
-          alt="Terrace houses along a tree-lined street in Kuala Lumpur.">
-      </figure>
-      <div class="intro">
-        <h2>What are my options?</h2>
-        <p>Tell us about the gap you’re covering and when your current tenancy ends. We’ll look at two ways we could help.</p>
-        <div class="benefits">
-          <div>
-            <h3>We rent from you first</h3>
-            <p>We’ll check whether we could pay enough rent to cover your instalment. If the numbers work for both of us, we can agree on a lease with an option for us to buy later.</p>
-          </div>
-          <div>
-            <h3>You sell directly to us</h3>
-            <p>If you’re ready to sell, we can review the property for a direct purchase. You can weigh any offer against what it costs you to keep renting it out.</p>
-          </div>
+    <section id="why" aria-labelledby="options-title">
+      <h2 id="options-title"><span class="number" aria-hidden="true">3</span> What if the rent covered your instalment?</h2>
+      <div class="story">
+        <img src="/home/options.svg" width="300" height="200" alt="" loading="lazy">
+        <div>
+          <p>You could put that monthly top-up back into your savings. Our team can walk you through two options.</p>
+          <h3>We rent from you first</h3>
+          <p>We’ll check how much rent we could pay and compare it with your instalment. If the terms suit us both, we can agree on a lease with an option to buy later.</p>
+          <h3>You sell directly to us</h3>
+          <p>Ready to sell? We can review your property for a direct purchase and discuss a handover date that works with your current tenancy.</p>
         </div>
       </div>
-    </section>
-
-    <section id="questions" aria-labelledby="questions-title">
-      <div>
-        <h2 id="questions-title">Before you enquire</h2>
-        <p>Still deciding what to do with your rental property in the Klang Valley? You can ask us before your tenancy ends.</p>
-        <figure>
-          <img src="/home/petaling-jaya.jpg" width="960" height="720" loading="lazy" alt="A motorbike turning onto a residential street in SS 2.">
-          <figcaption>Jalan SS 2/75, Petaling Jaya</figcaption>
-        </figure>
-      </div>
-      <div>
+      <aside id="faq" aria-labelledby="faq-title">
+        <h3 id="faq-title">Before you enquire</h3>
         <details open>
           <summary>My tenant is still living there. Can I enquire?</summary>
           <p>Yes. Choose “Tenanted” on the form and enter your monthly rent. When we speak, let us know when the tenancy ends so we can work out the timing with you.</p>
@@ -179,20 +170,38 @@
           <summary>What happens after I send the form?</summary>
           <p>Someone on our team will review your figures and contact you privately. We’ll explain which options, if any, we can offer and you can decide whether to go ahead.</p>
         </details>
-      </div>
+      </aside>
     </section>
-    <section id="contact">
-      <a href="/enquiry">
-        <p>Tell us about your rental property. In the form’s last question, you can say you’d like to rent it to us first, sell now or compare both options.</p>
-        <h2>Start an enquiry <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></h2>
-      </a>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span class="number" aria-hidden="true">4</span> Tell us about your property</h2>
+      <div class="story">
+        <img src="/home/enquiry.svg" width="300" height="200" alt="" loading="lazy">
+        <div>
+          <p>Fill in the form below. Our team will contact you privately to discuss renting or buying your property. There’s no obligation to sell.</p>
+        </div>
+      </div>
+      <form id="seller" method="post" action="/api/enquiry">
+        <div id="step" tabindex="-1">Loading questions…</div>
+        <div id="progress" role="progressbar" aria-label="Form progress" aria-valuenow="0"></div>
+        <div id="questions"></div>
+        <div id="last" hidden>
+          <label>Property photos or documents (optional)
+            <input type="file" multiple accept="image/jpeg,image/webp,image/png,application/pdf"></label>
+          <small>Up to 10 JPG, PNG, WebP or PDF files, 10 MB each. Remove identification numbers, signatures and bank details before uploading.</small>
+          <label class="consent"><input type="checkbox" required> I agree that SellPropertyNow can store my details and files, review my property and contact me about this enquiry.</label>
+        </div>
+        <input type="hidden" name="website">
+        <div class="actions"><button type="button" hidden>Back</button><button class="button" disabled>Continue →</button></div>
+      </form>
+      <div role="status" id="message"></div>
+      <noscript>Please enable JavaScript to send an enquiry.</noscript>
     </section>
   </main>
   <footer>
     <a class="brand" href="/">SellPropertyNow</a>
     <span>Kuala Lumpur &amp; Selangor</span>
     <a class="jump" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 23V2m-9 9 9-9 9 9"/></svg> Back to top</a>
-    <small>Photography by <a href="https://unsplash.com/photos/residential-street-lined-with-houses-and-parked-cars-BUceL84zgH4">Habib Ilmi</a>, <a href="https://unsplash.com/photos/apartment-buildings-seen-through-a-window-with-stools-zZY86U484UM">Febri Adiawarja</a>, <a href="https://commons.wikimedia.org/wiki/File:Jalan_SS_2-75,_Seksyen_SS_2_Petaling_Jaya_20240303_111538.jpg">Wiki Farazi</a>, <a href="https://unsplash.com/photos/city-skyline-and-apartments-in-kuala-lumpur-YqBPHcv_3-o">Muhammad Faiz Zulkeflee</a></small>
   </footer>
 </body>
 </html>

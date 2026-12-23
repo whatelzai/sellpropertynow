@@ -33,18 +33,9 @@ for (const routes of [homes, forms]) {
         assert.ok(anchors.includes(homes[locale]), 'Missing local home link')
         return
       }
-      const enquiries = anchors.filter(href => Object.values(forms).includes(href))
-      assert.deepEqual(new Set(enquiries), new Set([forms[locale]]))
-      const sections = [...html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)]
-      for (const target of ['hero', 'contact']) {
-        const section = sections.find(([, tag]) => {
-          const attrs = attributes(tag)
-          return attrs.id === target || attrs.class?.split(/\s+/).includes(target)
-        })
-        assert.ok(section, 'Missing ' + target + ' section')
-        const actions = section[2].match(/<a\b[^>]*>/gi) || []
-        assert.ok(actions.some(tag => attributes(tag).href === forms[locale]), 'Missing ' + target + ' enquiry link')
-      }
+      assert.ok(!anchors.some(href => Object.values(forms).includes(href)), 'Enquiries should stay on the homepage')
+      const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1])
+      assert.equal(ids.length, new Set(ids).size, 'Duplicate ID on homepage')
       for (const href of anchors.filter(href => href.startsWith('#'))) {
         assert.ok(html.includes('id="' + href.slice(1) + '"'), 'Missing destination for ' + href)
       }
@@ -56,8 +47,29 @@ for (const routes of [homes, forms]) {
   }
 }
 
+test('four illustrated sections lead to the same enquiry form as the standalone page', () => {
+  for (const prefix of ['', 'ms/']) {
+    const html = read(prefix + 'index.html')
+    const sections = [...html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)]
+    assert.deepEqual(sections.map(([, tag]) => attributes(tag).id || attributes(tag).class),
+      ['hero', 'rental', 'why', 'contact'])
+    for (const [i, [, , body]] of sections.entries()) {
+      const heading = body.match(/<h[12]\b[^>]*>(.*?)<\/h[12]>/)[1]
+      assert.ok(heading.includes('>' + (i + 1) + '</span>'))
+      assert.doesNotMatch(heading, /\b(?:attention|interest|desire|action|perhatian|minat|hasrat|tindakan)\b/i)
+      const image = attributes(body.match(/<img\b[^>]*>/)[0])
+      assert.match(read(image.src), /<svg\b/)
+    }
+    assert.match(sections[0][2], /href="#contact"/)
+    assert.equal(html.match(/<form\b/g).length, 1)
+    const form = page => page.match(/<form id="seller"[\s\S]*?<\/form>/)[0].replace(/\s+/g, ' ')
+    assert.equal(form(sections[3][2]), form(read(prefix + 'enquiry.html')))
+    assert.match(html, /<script [^>]*src="\/seller\.js"/)
+  }
+})
+
 test('the rent comparison is separate from lead intake in both languages', () => {
-  for (const [locale, path] of Object.entries(homes)) {
+  for (const path of Object.values(homes)) {
     const html = read(path === '/' ? 'index.html' : 'ms/index.html')
     const rental = html.match(/<section id="rental"[\s\S]*?<\/section>/)[0]
     assert.doesNotMatch(rental, /<form\b/)
@@ -68,7 +80,7 @@ test('the rent comparison is separate from lead intake in both languages', () =>
       assert.equal(input.inputmode, 'decimal')
       assert.equal(input.autocomplete, 'off')
     }
-    assert.ok(rental.includes('href="' + forms[locale] + '"'))
+    assert.ok(rental.includes('href="#contact"'))
     for (const id of ['monthly-result', 'yearly-result', 'rent-needed']) {
       assert.ok(rental.includes('id="' + id + '"'), 'Missing rental result ' + id)
     }

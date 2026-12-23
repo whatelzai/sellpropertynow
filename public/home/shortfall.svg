@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" fill="#0a2c40">
+  <path transform="scale(1 .93)" d="M85 20 102 3l71 66 36-36 68 60 15-18 20 59-62-10 13-15-53-47-36 37z"/>
+  <path d="M5 103 30 81V58h18v8l24-21 66 58-10 12-56-49-57 49z"/>
+  <path d="M25 114 72 74l46 40v48a4 4 0 0 1-4 4H86v-35H58v35H29a4 4 0 0 1-4-4z"/>
+  <g stroke="#be5715" stroke-width="4" stroke-linejoin="round">
+    <g id="coin">
+      <path d="M115 187v10a28 8 0 0 0 56 0v-10" fill="#ee9742"/>
+      <ellipse cx="143" cy="187" rx="28" ry="8" fill="#ffc571"/>
+    </g>
+    <use href="#coin" x="69"/>
+    <use href="#coin" x="69" y="-12"/>
+    <use href="#coin" x="69" y="-24"/>
+    <use href="#coin" x="69" y="-36"/>
+    <use href="#coin" x="138"/>
+    <use href="#coin" x="138" y="-12"/>
+    <use href="#coin" x="138" y="-24"/>
+    <use href="#coin" x="138" y="-36"/>
+    <use href="#coin" x="138" y="-48"/>
+  </g>
+</svg>

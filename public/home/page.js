@@ -1,16 +1,3 @@
-// All sections remain readable without JavaScript or with reduced motion.
-const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-if (motion.matches && 'IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      reveal.unobserve(entry.target)
-      if (motion.matches) entry.target.classList.add('arrive')
-    }
-  }, {rootMargin: '0px 0px -4% 0px'})
-  document.querySelectorAll('main section:not(.hero), footer').forEach(el => reveal.observe(el))
-}
-
 // Work in sen so, for example, 0.30 - 0.20 - 0.10 breaks even.
 function readSen(value) {
   const match = /^(\d{1,6}|\d{1,3},\d{3})(?:\.(\d{1,2}))?$/.exec(value.trim())
