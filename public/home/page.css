@@ -37,18 +37,21 @@ h3 {font: 500 var(--lead)/1.2 Jost, Arial, sans-serif; letter-spacing: -.02em}
 p {max-width: 43ch; text-wrap: pretty}
 img {display: block; width: 100%; height: auto}
 a {color: inherit; text-decoration: none}
-a:focus-visible,input:focus-visible {outline: 3px solid currentColor; outline-offset: 5px}
+:is(a,input,summary):focus-visible {outline: 3px solid currentColor; outline-offset: 4px}
 .skip,legend {position: absolute; clip-path: inset(100%)}
 .skip {left: var(--gutter)}
 .skip:focus {clip-path: none; top: .5rem; z-index: 5; padding: 1rem; background: var(--paper)}
 header,footer,nav,.brand,.jump,.action {display: flex; align-items: center}
 header,footer {justify-content: space-between; padding: 22px var(--gutter); font-size: 17px}
 header {position: relative; z-index: 2}
-.brand {gap: 9px; font-size: 24px; font-weight: 600; letter-spacing: -.045em}
+.brand {min-height: 44px; gap: 9px; font-size: 24px; font-weight: 600; letter-spacing: -.045em}
 .brand svg {color: var(--blue); width: 30px}
 nav {gap: 3vw}
 nav a,.jump {padding-block: 10px; font-weight: 500}
-nav a:hover,.jump:hover {text-decoration: underline; text-underline-offset: .3em}
+.links {display: flex; gap: clamp(16px, 2.5vw, 48px); align-items: center}
+.language {display: grid; min-width: 44px; min-height: 44px; place-content: center}
+.language abbr {display: none}
+nav a:hover,.jump:hover,.language:hover {text-decoration: underline; text-underline-offset: .3em}
 .jump,.action {gap: .6em}
 .jump svg,.action svg {width: 1.05em; height: 1.05em}
 .hero {text-align: center}
@@ -115,10 +118,37 @@ label {display: flex; align-items: center; gap: .8em; min-height: 46px; cursor: 
 input {width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--blue); cursor: pointer}
 label:has(:checked),label:hover {color: var(--blue)}
 .note img {max-width: 400px}
+#questions {
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8vw;
+  padding: clamp(56px,7vw,128px) var(--gutter);
+}
+#questions h2 {text-wrap: balance}
+#questions p {margin-top: 22px}
+summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  padding: 20px 0;
+  font-size: var(--lead);
+  font-weight: 500;
+  line-height: 1.3;
+}
+summary::-webkit-details-marker {display: none}
+summary::after {content: "+"; font-size: 1.25em; line-height: 1; color: var(--blue)}
+details[open] summary::after {content: "−"}
+details[open] summary,summary:hover,details a {color: var(--blue)}
+details a {text-decoration: underline; text-underline-offset: .2em}
+#questions details p {margin: 0 0 22px; max-width: 56ch}
 #contact {background: var(--blue); color: white}
 #contact a {display: block; padding: 5vw var(--gutter)}
 #contact p {font-size: var(--lead); max-width: 40ch}
 #contact h2 {margin-top: 3vw; display: flex; align-items: center; justify-content: space-between; font-size: min(18vw,320px); line-height: 1.14}
+:lang(ms) #contact h2 {font-size: min(15vw,270px)}
 #contact svg {width: .74em; height: .74em; stroke-width: 1.15}
 #contact a:is(:hover,:focus-visible) {background: var(--ink)}
 #contact a:focus-visible {outline-offset: -6px}
@@ -129,6 +159,8 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   nav {gap: 2vw}
   .brand {font-size: 20px; gap: 6px}
   .brand svg {width: 26px}
+  .language abbr {display: inline}
+  .language span {display: none}
   .stories>div {margin-left: 2vw}
   .stories>div+div {margin-left: 4vw}
   .prints img {width: 88%}
@@ -160,7 +192,8 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   .action {font-size: 17px; padding: 14px 23px}
   .panorama {margin-top: -5vw}
   .panorama img {width: 204%; margin-left: -70%}
-  #situation,#why,.postcard {grid-template-columns: 1fr}
+  #situation,#why,.postcard,#questions {grid-template-columns: 1fr}
+  #questions {gap: 20px}
   #situation {padding-block: 68px; gap: 38px}
   .stories p {max-width: 41ch}
   .stories>div {margin-top: 32px}
@@ -182,6 +215,14 @@ footer {background: var(--night); color: var(--paper); padding-block: 32px}
   #contact h2 {margin-top: 28px}
   footer {display: grid; grid-template-columns: 1fr auto; row-gap: 6px}
   footer>span {grid-column: 1/-1; grid-row: 2}
+}
+@media(max-height: 500px) and (orientation: landscape) {
+  header {padding-block: 6px}
+  .headline {padding-top: 12px}
+  h1 {font-size: clamp(36px, 13svh, 60px)}
+  .headline p {margin-block: 14px; font-size: 18px; max-width: 48ch}
+  .action {padding-block: 10px}
+  .panorama {margin-top: -4vw}
 }
 @media(prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}

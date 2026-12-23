@@ -3,18 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sell Your Home Directly in KL &amp; Selangor | SellPropertyNow</title>
-  <meta name="description" content="Sell your home in Kuala Lumpur or Selangor directly to a buyer. Discuss price and timing privately without a public listing or an open house.">
+  <title>Sell Your House Directly in KL &amp; Selangor | SellPropertyNow</title>
+  <meta name="description" content="Selling a house or condo in Kuala Lumpur or Selangor? Speak directly with our team about price and handover dates. No public listing or obligation to sell.">
   <link rel="canonical" href="https://sellpropertynow.vercel.app/">
-  <meta property="og:title" content="Sell your home directly in Kuala Lumpur and Selangor">
+  <link rel="alternate" hreflang="en-MY" href="https://sellpropertynow.vercel.app/">
+  <link rel="alternate" hreflang="ms-MY" href="https://sellpropertynow.vercel.app/ms">
+  <link rel="alternate" hreflang="x-default" href="https://sellpropertynow.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="/home/house.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="SellPropertyNow">
+  <meta property="og:locale" content="en_MY">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:title" content="Sell your house directly in Kuala Lumpur or Selangor">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sellpropertynow.vercel.app/">
   <meta property="og:image" content="https://sellpropertynow.vercel.app/home/kl.jpg">
   <meta property="og:image:alt" content="Illustration of a leafy residential street and the Kuala Lumpur skyline">
-  <meta property="og:description" content="Talk directly to a buyer about your home, your timeline and your options.">
+  <meta property="og:description" content="Discuss your property, price and preferred handover date with our team. No public listing required.">
   <meta name="theme-color" content="#dbeffa">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebSite","name":"SellPropertyNow","url":"https://sellpropertynow.vercel.app/","inLanguage":"en-MY"}
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://sellpropertynow.vercel.app/#organization",
+          "name": "SellPropertyNow",
+          "url": "https://sellpropertynow.vercel.app/",
+          "description": "SellPropertyNow buys homes directly from owners in Kuala Lumpur and Selangor, Malaysia.",
+          "areaServed": [
+            {"@type": "City", "name": "Kuala Lumpur"},
+            {"@type": "AdministrativeArea", "name": "Selangor"},
+            {"@type": "Place", "name": "Klang Valley", "alternateName": "Lembah Klang"}
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://sellpropertynow.vercel.app/#website",
+          "name": "SellPropertyNow",
+          "url": "https://sellpropertynow.vercel.app/",
+          "inLanguage": ["en-MY", "ms-MY"],
+          "publisher": {"@id": "https://sellpropertynow.vercel.app/#organization"}
+        },
+        {
+          "@type": "WebPage",
+          "name": "Sell your house directly in KL and Selangor",
+          "url": "https://sellpropertynow.vercel.app/",
+          "inLanguage": "en-MY",
+          "isPartOf": {"@id": "https://sellpropertynow.vercel.app/#website"},
+          "about": {"@id": "https://sellpropertynow.vercel.app/#organization"}
+        }
+      ]
+    }
   </script>
   <link rel="preload" as="font" type="font/woff2" href="/home/bodoni.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/home/jost.woff2" crossorigin>
@@ -29,11 +69,14 @@
       SellPropertyNow
     </a>
     <nav aria-label="Main">
-      <a href="#situation">Is it time to sell?</a>
       <a href="#why">Why sell directly?</a>
       <a href="#prepare">What to prepare</a>
+      <a href="#questions">Seller FAQs</a>
     </nav>
-    <a class="jump" href="/enquiry">Enquiry form <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></a>
+    <div class="links">
+      <a class="language" href="/ms" lang="ms" hreflang="ms-MY" aria-label="Bahasa Melayu"><span>Bahasa Melayu</span><abbr>BM</abbr></a>
+      <a class="jump" href="/enquiry">Enquire <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></a>
+    </div>
   </header>
   <main id="main">
     <section class="hero">
@@ -51,12 +94,12 @@
       <div class="stories">
         <h2>Is it time to sell?</h2>
         <div>
-          <h3>Going through a divorce?</h3>
-          <p>You may both want to know what a buyer would pay for your shared home. You can ask us before deciding whether to sell.</p>
+          <h3>Selling a shared home during a divorce?</h3>
+          <p>Our team can discuss a potential price and timeline for your home. Both owners can review the details before deciding whether to sell.</p>
         </div>
         <div>
-          <h3>Lost your job?</h3>
-          <p>When your next paycheque is uncertain and the home loan is still due, timing matters. Tell us when you’d like to sell and we’ll discuss what’s possible.</p>
+          <h3>Facing a change in income?</h3>
+          <p>If a job loss has made your home loan harder to manage, tell us when you would like to sell. We’ll discuss whether a direct sale could fit your plans.</p>
         </div>
       </div>
       <div class="prints">
@@ -68,21 +111,21 @@
     <section id="why">
       <div class="intro">
         <h2>Why sell <span>directly?</span></h2>
-        <p>You’ll speak with our family about buying your home. Ask us about the price, the handover date and anything you need to decide.</p>
+        <p>Speak directly with our team about your asking price, preferred handover date and any conditions that matter to you.</p>
         <a class="jump" href="#prepare">What to have ready <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 1v21m-9-9 9 9 9-9"/></svg></a>
       </div>
       <div class="benefits">
         <div>
-          <h3>Keep it private</h3>
-          <p>You can explore a sale without advertising your address or hosting an open house. Your reasons for selling can stay private.</p>
+          <h3>Keep your enquiry private</h3>
+          <p>You can discuss a sale without publishing your address, posting photos online or holding an open house.</p>
         </div>
         <div>
           <h3>Plan your move</h3>
-          <p>Need time to find your next place? We can talk through a handover date that works for both sides before you commit.</p>
+          <p>If you need time to find your next home, we can discuss a handover date that works for both sides before you commit.</p>
         </div>
         <div>
           <h3>Compare your options</h3>
-          <p>Take time to compare any offer with your own valuation. Sending an enquiry leaves the decision with you.</p>
+          <p>Review any offer against your own valuation and other options. You decide whether to proceed.</p>
         </div>
       </div>
     </section>
@@ -91,7 +134,7 @@
       <div class="postcard">
         <div>
           <h2>What to prepare</h2>
-          <p>Tick off what you have handy for the enquiry form. This checklist stays on this page.</p>
+          <p>Use this checklist to gather the details for your enquiry. Your selections stay on this page.</p>
           <fieldset>
             <legend>Property checklist</legend>
             <label><input type="checkbox">Full address, title and built-up area</label>
@@ -101,13 +144,41 @@
         </div>
         <div class="note">
           <img src="/home/table.webp" loading="lazy" width="960" height="640" alt="Two cups of tea at a sunlit table.">
-          <p>Photos and documents are optional. If you’d rather keep your reason for selling to yourself, enter “Private” on the form.</p>
+          <p>Photos and documents are optional. If you prefer not to share your reason for selling, enter “Private” on the form.</p>
         </div>
+      </div>
+    </section>
+    <section id="questions" aria-labelledby="questions-title">
+      <div>
+        <h2 id="questions-title">Selling in the Klang Valley</h2>
+        <p>SellPropertyNow buys homes directly from owners in Kuala Lumpur (KL) and Selangor, Malaysia.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>How do I sell my house directly to SellPropertyNow?</summary>
+          <p>Start with the <a href="/enquiry">property enquiry form</a>. Our team will review the location, condition and estimated value of your home, then contact you to discuss price and timing. You can decide whether to proceed after reviewing any offer.</p>
+        </details>
+        <details>
+          <summary>Can I sell my house without an agent?</summary>
+          <p>You can approach SellPropertyNow directly as a homeowner. You don’t need an agent or a public listing to discuss a possible sale with us.</p>
+        </details>
+        <details>
+          <summary>Can I sell a condo that is still tenanted?</summary>
+          <p>We review enquiries for tenanted properties. Select “Tenanted” on the form and include the monthly rent. Our team will discuss the tenancy and your preferred handover date with you.</p>
+        </details>
+        <details>
+          <summary>What if I still have a home loan?</summary>
+          <p>You can enquire while you still have a loan. Include the outstanding balance and monthly instalment in RM. You don’t need to upload a bank statement.</p>
+        </details>
+        <details>
+          <summary>How quickly can I sell my house?</summary>
+          <p>If you hope to sell within three months, select “1–3 months” on the form. Our team will discuss what’s possible for your property. We can’t guarantee a completion date.</p>
+        </details>
       </div>
     </section>
     <section id="contact">
       <a href="/enquiry">
-        <p>Share your property details and our team will get in touch. There’s no obligation to sell.</p>
+        <p>Send us your property details. A member of our team will contact you to discuss a possible sale. There’s no obligation to sell.</p>
         <h2>Enquire <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21 21 3M4 3h17v17"/></svg></h2>
       </a>
     </section>

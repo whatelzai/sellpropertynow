@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ms-MY">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borang jual rumah di KL dan Selangor | SellPropertyNow</title>
+<meta name="description" content="Isi borang ini untuk berbincang dengan pasukan kami tentang penjualan hartanah anda di Kuala Lumpur atau Selangor. Anda tidak terikat untuk menjual.">
+<link rel="canonical" href="https://sellpropertynow.vercel.app/ms/enquiry">
+<link rel="alternate" hreflang="en-MY" href="https://sellpropertynow.vercel.app/enquiry">
+<link rel="alternate" hreflang="ms-MY" href="https://sellpropertynow.vercel.app/ms/enquiry">
+<link rel="alternate" hreflang="x-default" href="https://sellpropertynow.vercel.app/enquiry">
+<link rel="icon" type="image/svg+xml" href="/home/house.svg">
+<link rel="stylesheet" href="/style.css">
+<header>
+<a class="brand" href="/ms"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 18 20 2l19 16v20H24V23h-8v15H1z"/></svg>SellPropertyNow</a>
+<a href="/ms">← Laman utama</a>
+</header>
+<main>
+<section id="contact" class="enquiry">
+<h1>Borang jual hartanah</h1>
+<p>Kongsi butiran hartanah anda dengan pasukan kami. Anda tidak terikat untuk menjual.</p>
+<form id="seller" method="post" action="/api/enquiry">
+<div id="step" tabindex="-1">Borang sedang dimuatkan…</div>
+<div id="progress" role="progressbar" aria-label="Kemajuan borang" aria-valuenow="0"></div>
+<div id="questions"></div>
+<div id="last" hidden>
+<label>Gambar atau dokumen hartanah (pilihan)
+<input type="file" multiple accept="image/jpeg,image/webp,image/png,application/pdf"></label>
+<small>Muat naik sehingga 10 fail JPG, PNG, WebP atau PDF. Had saiz setiap fail ialah 10 MB. Padamkan nombor pengenalan, tandatangan dan butiran bank sebelum memuat naik fail.</small>
+<label class="consent"><input type="checkbox" required> Saya bersetuju bahawa SellPropertyNow boleh menyimpan maklumat dan fail saya, menilai hartanah saya serta menghubungi saya berkenaan pertanyaan ini.</label>
+</div>
+<input type="hidden" name="website">
+<div class="actions"><button type="button" hidden>Kembali</button><button class="button" disabled>Seterusnya →</button></div>
+</form>
+<div role="status" id="message"></div>
+<noscript>Sila aktifkan JavaScript untuk menghantar borang ini.</noscript>
+<script src="/seller.js"></script>
+</section>
+</main>
+<footer>SellPropertyNow<a href="#">Kembali ke atas ↑</a></footer>
+</html>

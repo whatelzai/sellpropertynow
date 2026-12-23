@@ -2,6 +2,7 @@
 body{margin:0;background:#faf9f4;color:#122e4b;font:18px/1.55 Arial,sans-serif}
 header,footer,nav,.brand,.button{display:flex;align-items:center;justify-content:space-between}
 header,footer{padding:28px 6%;font-size:16px}
+header>a,footer>a{display:flex;align-items:center;min-height:44px}
 .brand{gap:10px;letter-spacing:-1px;font:bold 23px Arial}
 .brand svg,em{color:#2158b4}
 nav{gap:38px}
@@ -29,7 +30,7 @@ h3{margin:30px 0 0}
 #contact .button{--forms:#7248cc;background:var(--forms);color:white;gap:12px;border:1px solid #b79aef}
 @media(max-width:850px){
 body{font-size:17px}
-header,footer{padding:22px 5%;font-size:14px}
+header,footer{padding:19px 5%;font-size:14px}
 .brand{font-size:18px;gap:6px}
 .brand svg{width:26px}
 nav a:first-child{display:none}

@@ -6,7 +6,8 @@ const last=form.querySelector('#last')
 const uploads=form.querySelector('[type=file]')
 const consent=form.querySelector('[type=checkbox]')
 const message=document.querySelector('#message')
-let page=0, groups=[]
+const malay=document.documentElement.lang==='ms-MY'
+let page=0, groups=[], copy={}
 const fields={}
 const progress=form.querySelector('#progress')
 function updateProgress(){
@@ -20,7 +21,8 @@ form.addEventListener('input',updateProgress)
 function show(index,focus=true){
   page=index
   const final=page===groups.length-1
-  step.textContent=groups[page][0]
+  const title=groups[page][0]
+  step.textContent=copy.steps?.[title]??title
   for(const [i,[,items]] of groups.entries()){
     for(const [key] of items){
       const field=fields[key]
@@ -30,54 +32,81 @@ function show(index,focus=true){
   }
   back.hidden=!page
   last.hidden=consent.disabled=uploads.disabled=!final
-  submit.textContent=final?'Send enquiry':'Continue →'
+  submit.textContent=final?(copy.send??'Send enquiry'):(copy.next??'Continue →')
   submit.disabled=false
   message.textContent=''
   updateProgress()
   if(focus) step.focus()
 }
-fetch('/questions.json').then(r=>r.json()).then(data=>{
+Promise.all([
+  fetch('/questions.json').then(r=>r.json()),
+  malay?fetch('/ms/labels.json').then(r=>r.json()):{}
+]).then(([data,labels])=>{
   groups=data
+  copy=labels
   for(const [key,label,type] of groups.flatMap(g=>g[1])){
     const wrap=document.createElement('label')
-    wrap.textContent=label
+    wrap.textContent=copy.fields?.[key]??label
     const field=fields[key]=document.createElement(Array.isArray(type)?'select':type==='textarea'?'textarea':'input')
     if(Array.isArray(type)){
-      field.add(new Option('Select an option',''))
-      type.forEach(v=>field.add(new Option(v,v)))
+      field.add(new Option(copy.select??'Select an option',''))
+      for(const value of type){
+        const text=value==='Condominium / serviced apartment'?'Condo / serviced apartment':value
+        field.add(new Option(copy.choices?.[value]??text,value))
+      }
     }else if(type!=='textarea') field.type=type
     if(type==='number'){
       field.min=0
       field.max='999999999999'
-      field.step=['bedrooms','bathrooms','parking'].includes(key)?1:0.01
-      field.placeholder='0 if not applicable'
+      const wholeNumber=['bedrooms','bathrooms','parking'].includes(key)
+      field.step=wholeNumber?1:0.01
+      field.inputMode=wholeNumber?'numeric':'decimal'
+      field.placeholder=copy.zero??'0 if not applicable'
     }else if(type!=='tel') field.maxLength=250
-    if(type==='tel') field.placeholder='e.g. 012 345 6789'
-    if(key==='reason') field.placeholder='You can write “Private”'
-    if(key==='remarks') field.placeholder='Write “None” if not applicable'
+    if(key==='name') field.autocomplete='name'
+    if(type==='email'){
+      field.autocomplete='email'
+      field.pattern=String.raw`[^@\s]+@[^@\s]+\.[^@\s]+`
+    }
+    if(type==='tel'){
+      field.autocomplete='tel'
+      field.placeholder=copy.phoneExample??'e.g. 012 345 6789'
+    }
+    if(key==='reason') field.placeholder=copy.reasonHint??'Enter “Private” if you prefer not to say'
+    if(key==='remarks') field.placeholder=copy.remarksHint??'Enter “None” if not applicable'
     field.required=true
     field.name=key
     field.oninput=()=>field.setCustomValidity('')
+    field.oninvalid=()=>{
+      if(field.validity.customError) return
+      if(field.validity.valueMissing && copy.required) field.setCustomValidity(copy.required)
+      else if(field.validity.patternMismatch || field.validity.typeMismatch) field.setCustomValidity(copy.emailError??'Enter a complete email address, such as name@example.com.')
+      else if(type==='number' && copy.numberError) field.setCustomValidity(copy.numberError)
+    }
     wrap.append(field)
     form.querySelector('#questions').append(wrap)
   }
+  if(copy.consentError){
+    consent.oninvalid=()=>consent.setCustomValidity(copy.consentError)
+    consent.oninput=()=>consent.setCustomValidity('')
+  }
   fields.occupancy.onchange=()=>show(page,false)
   show(0,false)
-}).catch(()=>step.textContent='Could not load the form. Please refresh this page.')
+}).catch(()=>step.textContent=malay?'Borang gagal dimuatkan. Sila muat semula halaman ini.':'We couldn’t load the form. Please refresh the page to try again.')
 back.onclick=()=>show(page-1)
 form.onsubmit=async e=>{
   e.preventDefault()
   if(submit.disabled) return
   for(const f of Object.values(fields)){
     if(f.disabled) continue
-    if(!f.value.trim()) f.setCustomValidity('Please enter a value.')
-    if(f.type==='tel' && (!/^\+?[\d ()-]+$/.test(f.value.trim()) || !/^\d{7,15}$/.test(f.value.replace(/\D/g,'')))) f.setCustomValidity('Enter a valid phone number with 7 to 15 digits.')
+    if(!f.value.trim()) f.setCustomValidity(copy.required??'Please enter a value.')
+    if(f.type==='tel' && (!/^\+?[\d ()-]+$/.test(f.value.trim()) || !/^\d{7,15}$/.test(f.value.replace(/\D/g,'')))) f.setCustomValidity(copy.phoneError??'Enter a valid phone number with 7 to 15 digits.')
     if(!f.reportValidity()) return
   }
   if(page<groups.length-1) return show(page+1)
   const files=[...uploads.files]
   if(files.length>10 || files.some(f=>!f.size || f.size>10485760 || !uploads.accept.split(',').includes(f.type))){
-    message.textContent='Choose up to 10 supported files, each nonempty and no larger than 10 MB.'
+    message.textContent=copy.filesError??'Choose up to 10 JPG, PNG, WebP or PDF files. Remove any empty files or files over 10 MB.'
     return
   }
   const answers={website:form.elements.website.value,consent:consent.checked,files:files.map(f=>f.type)}
@@ -85,24 +114,32 @@ form.onsubmit=async e=>{
     if(k!=='rent'||fields.occupancy.value==='Tenanted') answers[k]=f.value
   }
   submit.disabled=back.disabled=true
-  message.textContent='Sending your enquiry…'
+  message.textContent=copy.sending??'Sending your enquiry…'
   try{
     const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers)})
     if(!r.ok) throw Error(r.status)
     form.hidden=true
     const {urls}=await r.json()
-    message.textContent='Enquiry received. Uploading files…'
+    if(files.length) message.textContent=copy.uploading??'We received your enquiry. Uploading your files…'
     const results=await Promise.allSettled(files.map(async(f,i)=>{
       if(!urls[i]) throw Error()
       const result=await fetch(urls[i],{method:'PUT',body:f,headers:{'Content-Type':f.type}})
       if(!result.ok) throw Error()
     }))
     const failed=results.filter(r=>r.status==='rejected').length
-    message.textContent='Thank you. Your enquiry has been received.'+(failed?' '+failed+' file(s) could not be uploaded. Please share them when we contact you.':' Our team will review it and contact you.')
+    message.textContent=copy.received??'Thank you. Our team will review your enquiry and contact you.'
+    if(failed){
+      const note=failed===1
+        ?'One file didn’t upload. Please share it when we contact you.'
+        :`${failed} files didn’t upload. Please share them when we contact you.`
+      message.textContent+=' '+(copy.failedFiles?.replace('{count}',failed)??note)
+    }
     form.reset()
     message.scrollIntoView({block:'center'})
   }catch(err){
-    message.textContent=err.message==='429'?'Too many enquiries. Please try again in an hour.':'We couldn’t confirm receipt. Please check your connection and try again.'
+    message.textContent=err.message==='429'
+      ?copy.rateError??'Too many enquiries. Please try again in an hour.'
+      :copy.networkError??'We couldn’t confirm receipt. Please check your connection and try again.'
     submit.disabled=back.disabled=false
   }
 }

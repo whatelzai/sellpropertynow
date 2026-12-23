@@ -1,0 +1,66 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const {readFileSync} = require('node:fs')
+const {join} = require('node:path')
+
+const origin = 'https://sellpropertynow.vercel.app'
+const read = file => readFileSync(join(__dirname, '../public', file), 'utf8')
+const homes = {'en-MY': '/', 'ms-MY': '/ms'}
+const forms = {'en-MY': '/enquiry', 'ms-MY': '/ms/enquiry'}
+
+// These static pages use quoted attributes. Ignore whitespace and attribute order.
+function attributes(tag) {
+  return Object.fromEntries(Array.from(tag.matchAll(/([\w-]+)\s*=\s*(["'])(.*?)\2/g),
+    ([, key, , value]) => [key, value]))
+}
+
+for (const routes of [homes, forms]) {
+  for (const [locale, path] of Object.entries(routes)) {
+    test(`${path} has reciprocal language links and local navigation`, () => {
+      const file = routes === homes ? 'index.html' : 'enquiry.html'
+      const html = read(path.startsWith('/ms') ? 'ms/' + file : file)
+      assert.equal(attributes(html.match(/<html\b[^>]*>/i)[0]).lang, locale)
+      const links = html.match(/<link\b[^>]*>/gi).map(attributes)
+      const canonical = links.filter(l => l.rel === 'canonical')
+      assert.deepEqual(canonical.map(l => l.href), [origin + path])
+      for (const [lang, target] of Object.entries({...routes, 'x-default': routes['en-MY']})) {
+        const alternate = links.filter(l => l.rel === 'alternate' && l.hreflang === lang)
+        assert.deepEqual(alternate.map(l => l.href), [origin + target], lang)
+      }
+
+      const anchors = html.match(/<a\b[^>]*>/gi).map(a => attributes(a).href)
+      if (routes === forms) {
+        assert.ok(anchors.includes(homes[locale]), 'Missing local home link')
+        return
+      }
+      const enquiries = anchors.filter(href => Object.values(forms).includes(href))
+      assert.deepEqual(new Set(enquiries), new Set([forms[locale]]))
+      const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+      const schemas = scripts.filter(([, tag]) => attributes(tag).type === 'application/ld+json')
+      assert.ok(schemas.length, 'Missing JSON-LD')
+      for (const [, , body] of schemas) JSON.parse(body)
+    })
+  }
+}
+
+test('sitemap contains each canonical public URL once', () => {
+  const urls = Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1].trim())
+  for (const path of [...Object.values(homes), ...Object.values(forms)]) {
+    assert.equal(urls.filter(url => url === origin + path).length, 1, path)
+  }
+})
+
+test('Malay translations match the steps, field keys and choice values in the enquiry form', () => {
+  const groups = JSON.parse(read('questions.json'))
+  const labels = JSON.parse(read('ms/labels.json'))
+  const fields = groups.flatMap(([, items]) => items)
+  const keys = {
+    steps: groups.map(([title]) => title),
+    fields: fields.map(([key]) => key),
+    choices: fields.flatMap(([, , type]) => Array.isArray(type) ? type : [])
+  }
+  for (const [section, names] of Object.entries(keys)) {
+    assert.deepEqual(new Set(Object.keys(labels[section])), new Set(names), section)
+    for (const key of names) assert.match(labels[section][key], /\S/, key)
+  }
+})
