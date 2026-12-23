@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("bodoni.woff2") format("woff2");
-  font-weight: 500;
+  font-family: Newsreader;
+  src: url("newsreader.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
@@ -11,101 +11,127 @@
   font-display: swap;
 }
 :root {
-  --ink: #102e4b;
-  --sky: #dbeffa;
-  --paper: #f9f9f7;
-  --blue: #164fb1;
-  --night: #0b243c;
-  --pale: #e6eff6;
-  --gutter: max(5.5vw, (100vw - 1650px)/2);
-  --body: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
-  --lead: clamp(1.25rem, 1.1rem + .7vw, 1.625rem);
-  --head: clamp(2.3rem, 4.9vw, 5.5rem);
-  --display: "Bodoni Moda", Georgia, serif;
+  --ink: #142f3c;
+  --quiet: #364e59;
+  --paper: #f9f9f6;
+  --blue: #194d8d;
+  --mist: #e7eff0;
+  --gutter: max(6vw, (100% - 1520px)/2);
+  --space: clamp(64px, 7.5vw, 135px);
+  --body: clamp(1.0625rem, .96rem + .32vw, 1.25rem);
+  --lead: clamp(1.25rem, 1rem + .55vw, 1.625rem);
+  --head: clamp(2.5rem, 4.7vw, 5.25rem);
+  --display: Newsreader, Georgia, serif;
   --ease: cubic-bezier(.19, 1, .22, 1);
 }
 * {box-sizing: border-box}
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--sky);
-  font: 400 var(--body)/1.5 Jost, Arial, sans-serif;
+  background: var(--paper);
+  font: 400 var(--body)/1.48 Jost, Arial, sans-serif;
 }
-h1,h2,h3,p,fieldset {margin: 0}
-h1,h2 {font: 500 var(--head)/1.04 var(--display); letter-spacing: -.042em}
-h3 {font: 500 var(--lead)/1.2 Jost, Arial, sans-serif; letter-spacing: -.02em}
-p {max-width: 43ch; text-wrap: pretty}
-img {display: block; width: 100%; height: auto}
-a {color: inherit; text-decoration: none}
+h1,h2,h3,p,fieldset,figure {margin: 0}
+h1,h2 {font: 400 var(--head)/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance}
+h3 {font-size: var(--lead); font-weight: 500; line-height: 1.25; letter-spacing: -.018em}
+p {max-width: 42ch; text-wrap: pretty}
+img {display: block; width: 100%; height: auto; object-fit: cover}
+figcaption,footer small {font-size: .9rem; color: var(--quiet)}
+figcaption {margin-top: 10px}
+a {color: inherit; text-decoration: none; text-underline-offset: .22em}
 :is(a,input,summary,button):focus-visible {outline: 3px solid currentColor; outline-offset: 4px}
 .skip,legend {position: absolute; clip-path: inset(100%)}
 .skip {left: var(--gutter)}
+/* Keep legends and the unfocused skip link available to screen readers. */
+.skip:not(:focus),legend {inline-size: 1px; block-size: 1px; overflow: hidden; white-space: nowrap}
 .skip:focus {clip-path: none; top: .5rem; z-index: 5; padding: 1rem; background: var(--paper)}
-header,footer,nav,.brand,.jump,.action {display: flex; align-items: center}
-header,footer {justify-content: space-between; padding: 22px var(--gutter); font-size: 17px}
-header {position: relative; z-index: 2}
-.brand {min-height: 44px; gap: 9px; font-size: 24px; font-weight: 600; letter-spacing: -.045em}
-.brand svg {color: var(--blue); width: 30px}
-nav {gap: clamp(18px,2.3vw,50px)}
-nav a,.jump {padding-block: 10px; font-weight: 500}
-.links {display: flex; gap: clamp(16px, 2.5vw, 48px); align-items: center}
-.language {display: grid; min-width: 44px; min-height: 44px; place-content: center}
+header,footer,nav,.brand,.links,.language {display: flex; flex-wrap: wrap; align-items: center}
+header,footer {justify-content: space-between; gap: 12px; padding: 24px var(--gutter); font-size: 1.0625rem}
+.brand {min-height: 44px; gap: 9px; font-size: 1.5rem; font-weight: 600; letter-spacing: -.045em; overflow-wrap: anywhere}
+.brand svg {color: var(--blue); width: 28px; height: auto}
+nav {gap: 0 clamp(16px,2vw,44px)}
+nav a,.jump,.language {padding-block: 10px}
+.links {gap: 0 clamp(12px, 2.4vw, 46px)}
+.language {min-width: 44px; min-height: 44px; justify-content: center}
 .language abbr {display: none}
-nav a:hover,.jump:hover,.language:hover {text-decoration: underline; text-underline-offset: .3em}
-.jump,.action {gap: .6em}
-.jump svg,.action svg {width: 1.05em; height: 1.05em}
-.hero {text-align: center}
-.headline {position: relative; z-index: 1; padding: clamp(30px, 4vh, 80px) var(--gutter) 0}
-h1 {font-size: clamp(68px,min(7.25vw,12.2vh),148px); line-height: 1.01}
-h1>span {display: block; overflow: clip; padding-block: .18em; margin-block: -.18em}
+nav a:hover,.jump:hover,.language:hover,footer small a:hover {text-decoration: underline}
+.jump,.action {display: inline-flex; align-items: center; gap: .6em; font-weight: 500; color: var(--blue)}
+.jump svg,.action svg {width: .95em; height: .95em; flex: none}
+section {padding: var(--space) var(--gutter)}
+section>div {min-width: 0}
+
+/* The street and the smaller window share one grid, leaving the copy clear. */
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  padding-block: clamp(32px, 4vw, 80px) var(--space);
+}
+h1 {font-size: clamp(3.5rem, 7.6vw, 8.2rem); line-height: .98}
+h1>span {display: block; overflow: clip; padding-block: .23em; margin-block: -.23em}
 h1>span>span {display: block}
-.headline p {margin: 32px auto 22px; max-width: 42ch; text-wrap: balance; line-height: 1.36; font-size: clamp(20px,1.65vw,24px)}
-.action {display: inline-flex; background: var(--blue); color: white; border-radius: 40px; padding: 15px 26px; gap: 22px; font-size: var(--body); font-weight: 500}
+h1>span+span {padding-left: .96em}
+.headline p {max-width: min(34ch, 91%); font-size: var(--lead); margin: 28px 0}
+.headline .reply {font-size: 1rem; max-width: 95%; color: var(--quiet); margin: 14px 0 0}
+.action {background: var(--blue); color: white; border-radius: 5px; padding: 15px 23px; gap: 24px}
 .action:hover {background: var(--ink)}
 .action:focus-visible {outline-color: var(--ink)}
-.panorama {overflow: hidden; margin-top: -9vw}
-.panorama img {transform-origin: 50% 65%}
-#situation {
-  background: var(--ink);
-  color: var(--paper);
+.panorama {display: grid; grid-template-columns: 15% 15% 70%; grid-template-rows: 1fr auto; align-self: center}
+.street {grid-area: 1/2/3/4; aspect-ratio: 1.16; margin-bottom: 7%}
+.window {grid-area: 2/1/3/3; align-self: end; aspect-ratio: 4/5; border: clamp(6px,.7vw,14px) solid var(--paper); border-left: none; border-bottom: none}
+
+/* Two sets of questions, each with the original local photograph captioned. */
+#situation,#questions,#rental,#prepare {
   display: grid;
-  grid-template-columns: 40fr 53fr;
-  grid-template-rows: auto 1fr;
-  gap: 38px 7vw;
-  padding: clamp(72px,7vw,142px) var(--gutter);
+  grid-template-columns: 5fr 6fr;
+  gap: min(7.3vw,128px);
+  align-items: start;
 }
-.situation-intro {padding-top: 12px}
-.situation-intro p {margin: 24px 0 8px; color: var(--pale); max-width: 36ch}
-#situation .jump,#rental .jump {width: fit-content; min-height: 44px}
-#situation .jump {color: #b5dfff}
-.stories {grid-area: 1 / 2 / 3 / 3}
-.stories summary {font-size: clamp(20px,1.55vw + 2px,26px); padding-block: 16px}
-.stories summary::after,.stories summary:is(:hover,:focus-visible),.stories details[open] summary {color: #b5dfff}
-.stories p {color: var(--pale); max-width: 52ch; padding: 0 28px 18px 0}
-.stories .jump {margin-top: 14px}
-.prints {display: grid; grid-template-columns: 1fr 1fr; gap: 1.25vw; align-self: center}
-.prints img {aspect-ratio: 4/5; object-fit: cover}
-.prints img:last-child {margin-top: 3vw}
-#rental {
-  padding: clamp(62px,6vw,128px) var(--gutter);
-  background: var(--sky);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 10vw;
-  font-variant-numeric: tabular-nums;
+#situation {padding-top: clamp(36px, 4vw, 64px)}
+.situation-intro p,#questions h2+p,.intro p {margin-top: 20px; color: var(--quiet)}
+.situation-intro .jump,.intro .jump,#rental .jump,.stories .jump {margin-top: 14px}
+.situation-intro figure {width: 81%; margin-top: 42px}
+.situation-intro img {aspect-ratio: 1.68}
+#questions figure {margin-top: 32px}
+#questions img {aspect-ratio: 1.6}
+summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 16px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--lead);
+  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: -.015em;
 }
-#rental h2 {text-wrap: balance}
-#rent-help,#rental noscript p {margin-top: 22px}
-#rental fieldset {max-width: 490px}
+summary::-webkit-details-marker {display: none}
+summary::after {content: "+"; font-size: 1.2em; font-weight: 400; line-height: 1; color: var(--blue)}
+details[open] summary::after {content: "−"}
+details[open] summary,summary:hover,details a {color: var(--blue)}
+details p {max-width: 52ch; margin: 0 2em 13px 0; color: var(--quiet)}
+details a {text-decoration: underline}
+details:first-child summary {padding-top: 4px}
+#questions {grid-template-columns: 6fr 5fr}
+#questions>div:first-child {grid-column: 2}
+#questions>div+div {grid-column: 1; grid-row: 1}
+
+#rental {font-variant-numeric: tabular-nums; background: var(--mist); grid-template-columns: 1fr 1fr; align-items: center}
+#rent-help,#rental noscript p {margin-top: 20px}
+fieldset {min-width: 0; border: none; padding: 18px 0 0}
+label {display: flex; align-items: center; gap: 15px; cursor: pointer}
+input {flex: none; margin: 0; accent-color: var(--blue)}
+#rental fieldset {max-width: 510px}
 #rental label {justify-content: space-between; padding-block: 6px; min-height: 58px}
 #rental input {
   color: var(--ink);
   background: white;
-  border: none;
+  border: 1px solid #8a9fa3;
   width: clamp(124px,12vw,175px);
   height: 46px;
-  border-radius: 6px;
+  border-radius: 5px;
   padding: 4px 12px;
   font: inherit;
   text-align: right;
@@ -115,7 +141,7 @@ h1>span>span {display: block}
 #rent-reset {font: inherit; color: var(--blue); background: none; border: none; padding: 10px 0; cursor: pointer}
 #rent-reset:hover {text-decoration: underline; text-underline-offset: .2em}
 .estimate {min-width: 0; container-type: inline-size}
-#monthly-result {font: 500 var(--head)/1.2 var(--display); letter-spacing: -.04em; margin: 8px 0; overflow-wrap: anywhere; color: var(--blue)}
+#monthly-result {font: 400 min(15cqi, var(--head))/1.15 var(--display); letter-spacing: -.04em; margin: 16px 0 4px; overflow-wrap: anywhere; color: var(--blue)}
 #monthly-result[data-long] {font-size: min(var(--head),11cqi)}
 #yearly-result {font-weight: 600}
 .comparison {margin: 26px 0 32px; display: grid; gap: 16px}
@@ -123,172 +149,119 @@ h1>span>span {display: block}
 .comparison span {font-weight: 500}
 .comparison>div::after {content: ""; grid-column: 1/-1; background: var(--blue); height: 10px; transform-origin: left; transform: scaleX(var(--amount))}
 .comparison>div+div::after {background: var(--ink)}
-#rental .jump {margin-top: 14px; color: var(--blue)}
-#why {display: grid; grid-template-columns: 1fr 1fr; background: var(--paper)}
-.intro {
-  padding: 7vw var(--gutter);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-.intro h2 {width: 100%; max-width: 8em; font-size: clamp(56px,6.3vw,120px)}
-.intro h2 span {display: block; text-align: right}
-.intro p {margin: 4vw 0 18px; max-width: 37ch}
-.intro .jump {color: var(--blue)}
-.benefits {color: var(--paper); display: grid}
-.benefits p {margin-top: 14px; color: var(--pale)}
-.benefits>div {padding: clamp(45px,4vw,90px) var(--gutter); background: var(--night)}
-.benefits>div:nth-child(2) {background: var(--ink)}
-#prepare {padding: 8vw var(--gutter); background: var(--sky)}
-.postcard {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 8vw;
-  background: var(--paper);
-  padding: 5vw 6vw;
-}
-.postcard::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 12px;
-  background: url("edge.svg") repeat-x top center;
-}
-.postcard h2 {font-size: clamp(34px,4vw,76px)}
-.postcard p {margin-top: 22px}
-fieldset {min-width: 0; border: none; padding: 18px 0 0}
-label {display: flex; align-items: center; gap: .8em; min-height: 46px; cursor: pointer; font-weight: 500}
-input {width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--blue); cursor: pointer}
-label:has(:checked),label:hover {color: var(--blue)}
-.note img {max-width: 400px}
-#questions {
-  background: var(--paper);
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 8vw;
-  padding: clamp(56px,7vw,128px) var(--gutter);
-}
-#questions h2 {text-wrap: balance}
-#questions p {margin-top: 22px}
-summary {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  cursor: pointer;
-  padding: 20px 0;
-  font-size: var(--lead);
-  font-weight: 500;
-  line-height: 1.3;
-}
-summary::-webkit-details-marker {display: none}
-summary::after {content: "+"; font-size: 1.25em; line-height: 1; color: var(--blue)}
-details[open] summary::after {content: "−"}
-details[open] summary,summary:hover,details a {color: var(--blue)}
-details a {text-decoration: underline; text-underline-offset: .2em}
-#questions details p {margin: 0 0 22px; max-width: 56ch}
-#contact {background: var(--blue); color: white}
-#contact a {display: block; padding: 5vw var(--gutter)}
-#contact p {font-size: var(--lead); max-width: 40ch}
-#contact h2 {margin-top: 3vw; display: flex; align-items: center; justify-content: space-between; font-size: min(18vw,320px); line-height: 1.14}
-:lang(ms) #contact h2 {font-size: min(15vw,270px)}
-#contact svg {width: .74em; height: .74em; stroke-width: 1.15}
-#contact a:is(:hover,:focus-visible) {background: var(--ink)}
-#contact a:focus-visible {outline-offset: -6px}
-footer {background: var(--night); color: var(--paper); padding-block: 32px}
 
-@media(max-width: 1050px) {
-  header,footer {font-size: 16px}
-  nav {gap: 2vw}
-  .brand {font-size: 20px; gap: 6px}
-  .brand svg {width: 26px}
+#why {display: grid; grid-template-columns: 5fr 6fr; gap: min(7.3vw,128px)}
+.intro h2 span {display: block; margin-left: .9em}
+.benefits {display: grid; gap: 30px}
+.benefits p {margin-top: 8px; color: var(--quiet); max-width: 50ch}
+#prepare {background: #eeeee9; align-items: center; padding-block: calc(var(--space)*.73)}
+#prepare p {margin-top: 16px}
+#prepare fieldset {padding: 0}
+#prepare label {min-height: 48px; padding-block: 9px}
+#prepare input {width: 22px; height: 22px; cursor: pointer}
+#prepare label:has(:checked) {color: var(--quiet); text-decoration: line-through}
+
+#contact {padding: 0}
+#contact a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+  padding: var(--space) var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+}
+#contact a:is(:hover,:focus-visible) {background: var(--blue)}
+#contact a:focus-visible {outline-offset: -6px}
+#contact p {max-width: 35ch; font-size: var(--lead)}
+#contact h2 {display: flex; align-items: baseline; gap: .4em}
+#contact svg {width: .66em; height: .66em; flex: none}
+footer {display: grid; grid-template-columns: auto 1fr auto; column-gap: 32px; padding-block: 38px}
+footer small {grid-column: 1/-1}
+footer small a {display: inline-block; padding-block: 6px}
+
+@media (max-width: 1260px) {
+  header,footer {font-size: 1rem}
+  .brand {font-size: 1.375rem}
   .language abbr {display: inline}
   .language span {display: none}
-  #situation,#rental {column-gap: 5vw}
-  .prints img {aspect-ratio: 3/5}
-  .postcard {padding: 5vw 4vw; gap: 4vw}
 }
-@media(max-width: 890px) {
+@media (max-width: 1060px) {
   nav {display: none}
-  .headline {padding-top: 7vw}
-  h1 {font-size: 9.2vw}
-  .panorama {margin-top: -8vw}
-  .panorama img {width: 125%; max-width: none; margin-left: -13%}
-  .stories p {padding-right: 12px}
-  .prints {grid-template-columns: 1fr; gap: 16px; align-self: start}
-  .prints img {width: 88%; aspect-ratio: 1.35}
-  .prints img:last-child {justify-self: end; margin-top: 0}
-  .intro h2 {font-size: 6.6vw}
-  .postcard {grid-template-columns: 1.25fr 1fr}
-  .postcard h2 {font-size: 4.2vw}
-  .postcard p {margin-top: 15px}
+  .hero {grid-template-columns: 46fr 54fr}
+  h1 {font-size: 8.2vw}
+  .headline p {margin-block: 19px}
+  .street {aspect-ratio: 4/5}
+  .window {aspect-ratio: .75}
+  .situation-intro figure {width: 100%}
+  #situation,#questions,#rental,#why,#prepare {gap: 5vw}
+  #rental input {width: 125px}
+  #contact p {max-width: 46%}
 }
-@media(max-width: 680px) {
-  :root {--gutter: 5vw}
-  header {padding-block: 15px}
-  .brand {font-size: clamp(16px,4.7vw,21px)}
-  .brand svg {width: 23px}
-  header .jump {gap: 4px; font-size: 16px}
-  .headline {padding-top: clamp(38px,7svh,64px)}
-  h1 {font-size: 11.6vw; line-height: 1.1}
-  .headline p {font-size: 19px; margin-block: 24px; max-width: 30ch}
-  .action {font-size: 17px; padding: 14px 23px}
-  .panorama {margin-top: -5vw}
-  .panorama img {width: 204%; margin-left: -70%}
-  #situation,#rental,#why,.postcard,#questions {grid-template-columns: 1fr}
-  #questions {gap: 20px}
-  #situation {padding-block: 48px; gap: 20px}
-  .situation-intro p {margin-top: 16px}
-  .stories {grid-area: auto}
-  .stories summary {padding-block: 14px}
-  .benefits p {margin-top: 10px}
-  .prints {grid-template-columns: 1fr 1fr; gap: 12px}
-  .prints img {width: 100%; aspect-ratio: 1.15}
-  .prints img:last-child {margin-top: 30px}
-  #rental {gap: 20px; padding-block: 50px}
-  #rental h2 {font-size: min(var(--head),9.4vw)}
-  .comparison {margin-block: 20px 24px}
-  .intro {padding-block: 55px}
-  .intro h2 {font-size: 12.5vw}
-  .intro p {margin-top: 26px}
-  .benefits>div {padding-block: 34px}
-  #prepare {padding-block: 48px}
-  .postcard {padding: 32px 6vw; gap: 24px}
-  .postcard h2 {font-size: min(9.5vw, var(--head))}
-  fieldset {padding-top: 12px}
-  label {padding-block: 8px; gap: 12px}
-  .note img {max-width: none}
-  #contact a {padding-block: 46px}
-  #contact h2 {margin-top: 28px}
-  footer {display: grid; grid-template-columns: 1fr auto; row-gap: 6px}
+@media (max-width: 700px) {
+  :root {--gutter: 6vw; --head: clamp(2.35rem, 10vw, 3.3rem)}
+  header {padding-block: 12px}
+  .brand {font-size: 1.22rem; gap: 6px}
+  .brand svg {width: 21px}
+  .links {gap: 8px}
+  header .jump {gap: .4em}
+  section {padding-block: 56px}
+  .hero,#situation,#rental,#why,#prepare,#questions {display: block}
+  .hero {padding-block: 34px 42px}
+  h1 {font-size: min(16.5vw,5.8rem)}
+  .headline p {font-size: 1.17rem; max-width: 36ch; margin-block: 18px 22px}
+  .headline .reply {margin-top: 12px}
+  .action {padding: 14px 20px}
+  .panorama {margin-top: 34px}
+  .street {aspect-ratio: 1.14}
+  .window {aspect-ratio: 4/5}
+  #situation,#questions {display: flex; flex-direction: column; gap: 26px}
+  .situation-intro,#questions>div:first-child {display: contents}
+  section figure,.situation-intro figure,#questions figure {width: 100%; order: 1; margin: 6px 0 0}
+  .situation-intro p,#questions h2+p,.situation-intro .jump {margin-top: -10px}
+  .situation-intro .jump {padding-block: 6px}
+  summary {gap: .65em; font-size: 1.18rem; padding-block: 13px}
+  details p {margin-right: 1.3em}
+  #rental input {width: 128px}
+  .estimate,.benefits {margin-top: 32px}
+  .comparison {margin-block: 22px}
+  .intro h2 span {display: inline; margin: 0}
+  #prepare fieldset {margin-top: 18px}
+  #contact a {display: block}
+  #contact p {max-width: 36ch; margin-bottom: 30px}
+  footer {grid-template-columns: 1fr auto; gap: 4px 12px; padding-block: 30px}
   footer>span {grid-column: 1/-1; grid-row: 2}
+  footer small {margin-top: 18px}
 }
-@media(max-height: 500px) and (orientation: landscape) {
-  header {padding-block: 6px}
-  .headline {padding-top: 12px}
-  h1 {font-size: clamp(36px, 13svh, 60px)}
-  .headline p {margin-block: 14px; font-size: 18px; max-width: 48ch}
-  .action {padding-block: 10px}
-  .panorama {margin-top: -4vw}
+@media (max-width: 369px) {
+  header {gap: 4px}
+  .brand {font-size: 1.125rem}
+  header .jump svg {display: none}
+  .links {gap: 2px}
+  .action {gap: 14px}
 }
-@media(prefers-reduced-motion:no-preference) {
-  html {scroll-behavior:smooth}
-  @keyframes lift {from {opacity:0;transform:translateY(20px)}}
-  @keyframes rise {from {transform:translateY(125%)}}
-  @keyframes sweep {from {transform:scale(1.045)}}
-  h1>span>span {animation: rise .9s var(--ease) both}
-  h1>span+span>span {animation-delay: .1s}
-  .headline p,.action {animation: lift .65s .23s var(--ease) both}
-  .panorama img {animation: sweep 3s var(--ease)}
-  .arrive :is(h2,h3,p,label,img,.jump),footer.arrive {animation: lift .72s var(--ease) backwards}
-  .arrive :is(p,img,.jump) {animation-delay: .075s}
-  .arrive :is(img+img,label) {animation-delay: .15s}
-  .action,.jump svg,#contact svg {transition:transform .25s var(--ease)}
-  .comparison>div::after {transition:transform .3s var(--ease)}
-  .action:hover {transform:translateY(-3px)}
-  .action:active {transform:scale(.98)}
-  .jump:hover svg,#contact a:hover svg {transform:translate(3px,-3px)}
+@media (max-height: 480px) and (orientation: landscape) {
+  header {padding-block: 5px}
+  .hero {display: grid; grid-template-columns: 55fr 45fr; padding-block: 16px 36px}
+  h1 {font-size: min(9vw,13svh)}
+  .headline p {font-size: 1rem; margin-block: 10px}
+  .action {padding: 10px 14px; gap: 12px; font-size: 1rem}
+  .panorama {margin-top: 0}
+  .street {aspect-ratio: 1.1}
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {scroll-behavior: smooth}
+  @keyframes lift {from {opacity: 0; transform: translateY(12px)}}
+  @keyframes rise {from {transform: translateY(125%)}}
+  h1>span>span {animation: rise .78s var(--ease) backwards}
+  h1>span+span>span {animation-delay: .08s}
+  .arrive h2,.window,.arrive figure,.arrive .benefits>div,.arrive .estimate,.arrive fieldset {
+    animation: lift .65s var(--ease) backwards;
+  }
+  .arrive figure,.arrive .benefits>div:nth-child(2) {animation-delay: .07s}
+  .arrive .benefits>div:nth-child(3) {animation-delay: .14s}
+  .action,.jump svg,#contact svg {transition: transform .25s var(--ease)}
+  .comparison>div::after {transition: transform .3s var(--ease)}
+  .action:hover {transform: translateY(-2px)}
+  .jump:hover svg,#contact a:hover svg {transform: translate(2px,-2px)}
 }
