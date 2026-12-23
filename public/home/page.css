@@ -1,0 +1,202 @@
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("bodoni.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Jost;
+  src: url("jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #102e4b;
+  --sky: #dbeffa;
+  --paper: #f9f9f7;
+  --blue: #164fb1;
+  --night: #0b243c;
+  --pale: #e6eff6;
+  --gutter: max(5.5vw, (100vw - 1650px)/2);
+  --body: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+  --lead: clamp(1.25rem, 1.1rem + .7vw, 1.625rem);
+  --head: clamp(2.3rem, 4.9vw, 5.5rem);
+  --display: "Bodoni Moda", Georgia, serif;
+  --ease: cubic-bezier(.19, 1, .22, 1);
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--sky);
+  font: 400 var(--body)/1.5 Jost, Arial, sans-serif;
+}
+h1,h2,h3,p,fieldset {margin: 0}
+h1,h2 {font: 500 var(--head)/1.04 var(--display); letter-spacing: -.042em}
+h3 {font: 500 var(--lead)/1.2 Jost, Arial, sans-serif; letter-spacing: -.02em}
+p {max-width: 43ch; text-wrap: pretty}
+img {display: block; width: 100%; height: auto}
+a {color: inherit; text-decoration: none}
+a:focus-visible,input:focus-visible {outline: 3px solid currentColor; outline-offset: 5px}
+.skip,legend {position: absolute; clip-path: inset(100%)}
+.skip {left: var(--gutter)}
+.skip:focus {clip-path: none; top: .5rem; z-index: 5; padding: 1rem; background: var(--paper)}
+header,footer,nav,.brand,.jump,.action {display: flex; align-items: center}
+header,footer {justify-content: space-between; padding: 22px var(--gutter); font-size: 17px}
+header {position: relative; z-index: 2}
+.brand {gap: 9px; font-size: 24px; font-weight: 600; letter-spacing: -.045em}
+.brand svg {color: var(--blue); width: 30px}
+nav {gap: 3vw}
+nav a,.jump {padding-block: 10px; font-weight: 500}
+nav a:hover,.jump:hover {text-decoration: underline; text-underline-offset: .3em}
+.jump,.action {gap: .6em}
+.jump svg,.action svg {width: 1.05em; height: 1.05em}
+.hero {text-align: center}
+.headline {position: relative; z-index: 1; padding: clamp(30px, 4vh, 80px) var(--gutter) 0}
+h1 {font-size: clamp(68px,min(7.25vw,12.2vh),148px); line-height: 1.01}
+h1>span {display: block; overflow: clip; padding-block: .18em; margin-block: -.18em}
+h1>span>span {display: block}
+.headline p {margin: 32px auto 22px; max-width: 42ch; text-wrap: balance; line-height: 1.36; font-size: clamp(20px,1.65vw,24px)}
+.action {display: inline-flex; background: var(--blue); color: white; border-radius: 40px; padding: 15px 26px; gap: 22px; font-size: var(--body); font-weight: 500}
+.action:hover {background: var(--ink)}
+.action:focus-visible {outline-color: var(--ink)}
+.panorama {overflow: hidden; margin-top: -9vw}
+.panorama img {transform-origin: 50% 65%}
+#situation {
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: 59fr 41fr;
+  align-items: center;
+  padding: clamp(90px,9vw,185px) var(--gutter);
+}
+.stories>div {margin-top: clamp(38px,4vw,80px); margin-left: 5vw}
+.stories>div+div {margin-left: 10vw}
+.stories p,.benefits p {margin-top: 14px; color: var(--pale)}
+.prints {display: grid; gap: clamp(15px,1.8vw,34px)}
+.prints img {width: 76%}
+.prints img:first-child {justify-self: end}
+#why {display: grid; grid-template-columns: 1fr 1fr; background: var(--paper)}
+.intro {
+  padding: 7vw var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.intro h2 {width: 100%; max-width: 8em; font-size: clamp(56px,6.3vw,120px)}
+.intro h2 span {display: block; text-align: right}
+.intro p {margin: 4vw 0 18px; max-width: 37ch}
+.intro .jump {color: var(--blue)}
+.benefits {color: var(--paper); display: grid}
+.benefits>div {padding: clamp(45px,4vw,90px) var(--gutter); background: var(--night)}
+.benefits>div:nth-child(2) {background: var(--ink)}
+#prepare {padding: 8vw var(--gutter); background: var(--sky)}
+.postcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 8vw;
+  background: var(--paper);
+  padding: 5vw 6vw;
+}
+.postcard::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  background: url("edge.svg") repeat-x top center;
+}
+.postcard h2 {font-size: clamp(34px,4vw,76px)}
+.postcard p {margin-top: 22px}
+fieldset {min-width: 0; border: none; padding: 18px 0 0}
+label {display: flex; align-items: center; gap: .8em; min-height: 46px; cursor: pointer; font-weight: 500}
+input {width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--blue); cursor: pointer}
+label:has(:checked),label:hover {color: var(--blue)}
+.note img {max-width: 400px}
+#contact {background: var(--blue); color: white}
+#contact a {display: block; padding: 5vw var(--gutter)}
+#contact p {font-size: var(--lead); max-width: 40ch}
+#contact h2 {margin-top: 3vw; display: flex; align-items: center; justify-content: space-between; font-size: min(18vw,320px); line-height: 1.14}
+#contact svg {width: .74em; height: .74em; stroke-width: 1.15}
+#contact a:is(:hover,:focus-visible) {background: var(--ink)}
+#contact a:focus-visible {outline-offset: -6px}
+footer {background: var(--night); color: var(--paper); padding-block: 32px}
+
+@media(max-width: 1050px) {
+  header,footer {font-size: 16px}
+  nav {gap: 2vw}
+  .brand {font-size: 20px; gap: 6px}
+  .brand svg {width: 26px}
+  .stories>div {margin-left: 2vw}
+  .stories>div+div {margin-left: 4vw}
+  .prints img {width: 88%}
+  .postcard {padding: 5vw 4vw; gap: 4vw}
+}
+@media(max-width: 890px) {
+  nav {display: none}
+  .headline {padding-top: 7vw}
+  h1 {font-size: 9.2vw}
+  .panorama {margin-top: -8vw}
+  .panorama img {width: 125%; max-width: none; margin-left: -13%}
+  .stories p {max-width: 33ch}
+  .stories>div,.stories>div+div {margin-left: 0}
+  .prints img {width: 95%; aspect-ratio: 1.15; object-fit: cover}
+  .intro h2 {font-size: 6.6vw}
+  .postcard {grid-template-columns: 1.25fr 1fr}
+  .postcard h2 {font-size: 4.2vw}
+  .postcard p {margin-top: 15px}
+}
+@media(max-width: 680px) {
+  :root {--gutter: 5vw}
+  header {padding-block: 15px}
+  .brand {font-size: clamp(16px,4.7vw,21px)}
+  .brand svg {width: 23px}
+  header .jump {gap: 4px; font-size: 16px}
+  .headline {padding-top: clamp(38px,7svh,64px)}
+  h1 {font-size: 11.6vw; line-height: 1.1}
+  .headline p {font-size: 19px; margin-block: 24px; max-width: 30ch}
+  .action {font-size: 17px; padding: 14px 23px}
+  .panorama {margin-top: -5vw}
+  .panorama img {width: 204%; margin-left: -70%}
+  #situation,#why,.postcard {grid-template-columns: 1fr}
+  #situation {padding-block: 68px; gap: 38px}
+  .stories p {max-width: 41ch}
+  .stories>div {margin-top: 32px}
+  .stories p,.benefits p {margin-top: 10px}
+  .prints {grid-template-columns: 1fr 1fr; gap: 12px}
+  .prints img {width: 100%}
+  .prints img:last-child {margin-top: 30px}
+  .intro {padding-block: 55px}
+  .intro h2 {font-size: 12.5vw}
+  .intro p {margin-top: 26px}
+  .benefits>div {padding-block: 34px}
+  #prepare {padding-block: 48px}
+  .postcard {padding: 32px 6vw; gap: 24px}
+  .postcard h2 {font-size: min(9.5vw, var(--head))}
+  fieldset {padding-top: 12px}
+  label {padding-block: 8px; gap: 12px}
+  .note img {max-width: none}
+  #contact a {padding-block: 46px}
+  #contact h2 {margin-top: 28px}
+  footer {display: grid; grid-template-columns: 1fr auto; row-gap: 6px}
+  footer>span {grid-column: 1/-1; grid-row: 2}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  @keyframes lift {from {opacity:0;transform:translateY(20px)}}
+  @keyframes rise {from {transform:translateY(125%)}}
+  @keyframes sweep {from {transform:scale(1.045)}}
+  h1>span>span {animation: rise .9s var(--ease) both}
+  h1>span+span>span {animation-delay: .1s}
+  .headline p,.action {animation: lift .65s .23s var(--ease) both}
+  .panorama img {animation: sweep 3s var(--ease)}
+  .arrive :is(h2,h3,p,label,img,.jump),footer.arrive {animation: lift .72s var(--ease) backwards}
+  .arrive :is(p,img,.jump) {animation-delay: .075s}
+  .arrive :is(img+img,label) {animation-delay: .15s}
+  .action,.jump svg,#contact svg {transition:transform .25s var(--ease)}
+  .action:hover {transform:translateY(-3px)}
+  .action:active {transform:scale(.98)}
+  .jump:hover svg,#contact a:hover svg {transform:translate(3px,-3px)}
+}
