@@ -45,10 +45,13 @@ async function api(params,body){
   if(!response.ok) throw Error()
   return response.status===204?null:response.json()
 }
+function received(row){
+  return new Date(row.created_at).toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'})
+}
 function lead(row,index){
   const tr=node('tr')
   const answers=row.answers
-  const date=new Date(row.created_at).toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'})
+  const date=received(row)
   const open=node('button',answers.name||row.contact_details)
   const seller=node('th')
   seller.scope='row'
@@ -87,7 +90,8 @@ function showDetail(row,name){
       await api({},{action:'manage',id:row.id,pic:pic.value,status:status.value})
       result.textContent='Saved'
       if(current==='overview') counts()
-      load(offset)
+      else refreshNotifications()
+      if(current!=='settings') load(offset)
     }catch{result.textContent='Could not save. Please retry.'}
     save.disabled=false
   }
@@ -146,7 +150,8 @@ async function load(start=0){
     }
   }catch{if(seq===request) $('total').textContent='Could not load enquiries. Please refresh.'}
 }
-$('refresh').onclick=$('pic').onchange=$('status').onchange=()=>load()
+$('refresh').onclick=()=>{load();refreshNotifications()}
+$('pic').onchange=$('status').onchange=()=>load()
 let timer
 $('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(current==='leads') load()},280)}
 $('clear').onclick=()=>{ $('pic').value=$('status').value=$('search').value='';load() }
@@ -162,11 +167,78 @@ $('share').onclick=async()=>{
   }catch{window.prompt('Copy the enquiry form link',url)}
 }
 let current
+// The badge is the team's New queue, independent of the current sheet filters.
+const bell=$('notifications'), notifications=$('notification-panel'), items=$('notification-list')
+let badgeRequest=0, previewRequest=0
+function showBadge(count){
+  const badge=$('notification-count')
+  badge.hidden=!count
+  badge.textContent=count>99?'99+':String(count)
+  bell.title=count==null?'Notifications':'Notifications, '+count+' new '+(count===1?'lead':'leads')
+  bell.setAttribute('aria-label',bell.title)
+}
+async function refreshNotifications(){
+  if(document.hidden) return
+  const seq=++badgeRequest
+  try{
+    const {count}=await api({view:'new-count'})
+    if(seq===badgeRequest) showBadge(count)
+  }catch{if(seq===badgeRequest) showBadge(null)}
+}
+async function previewNew(){
+  const seq=++previewRequest
+  items.textContent='Loading new leads…'
+  try{
+    const {data,count}=await api({view:'inbox',status:'New',preview:1})
+    if(seq!==previewRequest) return
+    ++badgeRequest
+    showBadge(count)
+    items.replaceChildren()
+    if(!count) items.textContent='No new leads right now.'
+    for(const row of data.slice(0,5)){
+      const name=row.answers.name||row.contact_details
+      const item=node('button')
+      item.append(node('b',name),node('small',row.pic+' · '+received(row)+' MYT'))
+      item.onclick=()=>{
+        notifications.hidePopover()
+        bell.focus()
+        showDetail(row,name)
+      }
+      items.append(item)
+    }
+  }catch{
+    if(seq!==previewRequest) return
+    const retry=node('button','Could not load leads. Try again')
+    retry.onclick=previewNew
+    items.replaceChildren(retry)
+  }
+}
+function viewNew(){
+  notifications.hidePopover?.()
+  $('pic').value=$('search').value=''
+  $('status').value='New'
+  if(current==='leads') load()
+  else location.hash='leads'
+}
+$('view-new').onclick=viewNew
+if(notifications.showPopover){
+  notifications.ontoggle=event=>{
+    if(event.newState==='open') previewNew()
+    else {++previewRequest;items.replaceChildren()}
+  }
+}else{
+  notifications.hidden=true
+  bell.onclick=viewNew
+}
+setInterval(refreshNotifications,60000)
+document.addEventListener('visibilitychange',refreshNotifications)
 async function counts(){
   const panel=$('counts')
+  const seq=++badgeRequest
   panel.textContent='Loading…'
   try{
     const values=await api({view:'counts'})
+    if(seq===badgeRequest) showBadge(values[0])
     panel.replaceChildren()
     const statuses=Array.from($('status').options,o=>o.value)
     const numbers=[values.reduce((a,b)=>a+b,0),...values]
@@ -177,7 +249,10 @@ async function counts(){
       link.onclick=()=>{$('pic').value='';$('status').value=value}
       panel.append(link)
     })
-  }catch{panel.textContent='Could not load counts. Refresh to retry.'}
+  }catch{
+    if(seq===badgeRequest) showBadge(null)
+    panel.textContent='Could not load counts. Refresh to retry.'
+  }
 }
 function navigate(){
   const hash=location.hash.slice(1)
@@ -194,10 +269,11 @@ function navigate(){
   $('filters').hidden=current!=='leads'
   $('sheet').hidden=current==='settings'
   $('detail').close()
+  notifications.hidePopover?.()
   if(current==='overview'){
     $('search').value=$('pic').value=$('status').value=''
     counts()
-  }
+  }else refreshNotifications()
   if(current!=='settings') load()
   window.scrollTo(0,0)
 }

@@ -1,5 +1,7 @@
 const {createClient} = require('@supabase/supabase-js')
 const {createHmac} = require('node:crypto')
+const {waitUntil} = require('@vercel/functions')
+const notifyAdmins = require('../lib/notify-admins')
 const questions = require('../public/questions.json').flatMap(group=>group[1])
 const extension = new Map([['image/jpeg','jpg'],['image/png','png'],['image/webp','webp'],['application/pdf','pdf']])
 
@@ -33,6 +35,7 @@ module.exports = async (req,res)=>{
     const {data:id,error}=await db.rpc('submit_seller',{data:answers,fingerprint_key})
     if(error) return res.status(503).end()
     if(!id) return res.status(429).end()
+    waitUntil(notifyAdmins(db,id))
     const urls=await Promise.all(req.body.files.map(async (type,i)=>{
       try {
         const {data}=await db.storage.from('seller-files').createSignedUploadUrl(id+'/'+(i+1)+'.'+extension.get(type))

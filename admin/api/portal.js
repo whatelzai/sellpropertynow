@@ -32,6 +32,11 @@ module.exports = async (req, res) => {
   if(req.query?.view){
     if(!authenticated) return res.status(401).end()
     const db=client(key,req.cookies[cookie])
+    if(req.query.view==='new-count'){
+      const {count,error}=await db.from('seller_enquiries').select('id',{count:'exact',head:true}).eq('status','New')
+      if(error) return res.status(503).end()
+      return res.json({count})
+    }
     if(req.query.view==='counts'){
       const results=await Promise.all(['New','Contacted','In discussion','Closed'].map(status=>
         db.from('seller_enquiries').select('id',{count:'exact',head:true}).eq('status',status)))
@@ -56,7 +61,8 @@ module.exports = async (req, res) => {
     if(req.query.search && !term) return res.json({data:[],count:0})
     if(term) query=query.or(`answers->>name.ilike.%${term}%,property_location.ilike.%${term}%`)
     for(const k of ['pic','status']) if(req.query[k]) query=query.eq(k,req.query[k])
-    const {data,error,count}=await query.order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+19)
+    const last=offset+(req.query.preview==='1'?4:19)
+    const {data,error,count}=await query.order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,last)
     if(error) return res.status(503).end()
     return res.json({data,count})
   }

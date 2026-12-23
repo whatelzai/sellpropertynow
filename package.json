@@ -1,1 +1,1 @@
-{"name":"sellpropertynow","private":true,"dependencies":{"@supabase/supabase-js":"2.121.0"}}
+{"name":"sellpropertynow","private":true,"dependencies":{"@supabase/supabase-js":"2.121.0","@vercel/functions":"4.0.7"}}

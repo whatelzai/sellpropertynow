@@ -5,7 +5,10 @@ const icons={
   refresh:'M20 10a8 8 0 1 0-1 7M20 4v6h-6',
   external:'M13 4h7v7M20 4 10 14M10 5H4v15h15v-6',
   overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  sidebar:'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 3v18m8-12-3 3 3 3',
   leads:'M2 4h20v16H2zM2 9h20M2 14h20M9 9v11',
+  bell:'M18 8a6 6 0 0 0-12 0c0 5-2 7-3 9h18c-1-2-3-4-3-9ZM10 20a2 2 0 0 0 4 0',
+  close:'M6 6l12 12M18 6 6 18',
   settings:'M10 2h4l.6 2.7 2 .9 2.4-1.4 2.8 2.8-1.4 2.4.9 2 2.7.6v4l-2.7.6-.9 2 1.4 2.4-2.8 2.8-2.4-1.4-2 .9L14 26h-4l-.6-2.7-2-.9L5 23.8 2.2 21l1.4-2.4-.9-2L0 16v-4l2.7-.6.9-2L2.2 7 5 4.2l2.4 1.4 2-.9zM16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
   logout:'M10 3H4v18h6M10 12h11m-5-5 5 5-5 5'
 }
@@ -14,21 +17,34 @@ const icon=name=>`<svg aria-hidden="true" width="18" height="18" viewBox="${name
 module.exports = email => {
   const account=email.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
   const initial=Array.from(email)[0].toUpperCase().replaceAll('&','&amp;').replaceAll('<','&lt;')
-  return `<aside>
-    <strong>${icon("home")}SellPropertyNow</strong>
+  return `<aside id="sidebar">
+    <div class="sidebar-heading">
+      <strong>${icon("home")}SellPropertyNow</strong>
+      <button type="button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" title="Collapse sidebar" aria-label="Collapse sidebar">${icon('sidebar')}</button>
+    </div>
     <nav aria-label="Workspace">
-      <a href="#overview">${icon('overview')}Overview</a>
-      <a href="#leads">${icon('leads')}Leads</a>
+      <a href="#overview" aria-label="Overview" title="Overview">${icon('overview')}<span>Overview</span></a>
+      <a href="#leads" aria-label="Leads" title="Leads">${icon('leads')}<span>Leads</span></a>
     </nav>
     <footer>
-      <span class="avatar" aria-hidden="true">${initial}</span>
-      <span class="account" title="${account}">${account}</span>
+      <span class="avatar" role="img" aria-label="Signed in as ${account}" title="${account}">${initial}</span>
+      <span class="account" title="${account}" aria-hidden="true">${account}</span>
       <form method="post" action="/api/portal">
+        <button id="notifications" type="button" title="Notifications" aria-label="Notifications" popovertarget="notification-panel">
+          ${icon('bell')}<span id="notification-count" aria-hidden="true" hidden></span>
+        </button>
         <a href="#settings" title="Settings" aria-label="Settings">${icon('settings')}</a>
         <button name="action" value="logout" title="Log out" aria-label="Log out">${icon('logout')}</button>
       </form>
     </footer>
   </aside>
+  <section popover id="notification-panel" aria-labelledby="notification-title">
+    <div class="heading"><h2 id="notification-title">New leads</h2>
+      <button type="button" popovertarget="notification-panel" popovertargetaction="hide" aria-label="Close notifications">${icon('close')}</button>
+    </div>
+    <div id="notification-list" aria-live="polite"></div>
+    <button type="button" id="view-new">View all new leads →</button>
+  </section>
   <div class="workspace">
     <header><span>Workspace</span><span aria-hidden="true">/</span><b id="crumb">Overview</b>
     <a href="https://sellpropertynow.vercel.app/" target="_blank" rel="noopener">Public site ${icon("external")}</a></header>
@@ -77,5 +93,6 @@ module.exports = email => {
     </section>
     <dialog id="detail" aria-labelledby="seller"><div class="heading"><h2 id="seller"></h2><button id="close">Close</button></div><div id="record"></div></dialog>
   </article></div>
+  <script src="/sidebar.js" defer></script>
   <script src="/inbox.js" defer></script>`
 }
