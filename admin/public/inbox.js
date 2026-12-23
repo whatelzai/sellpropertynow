@@ -57,6 +57,9 @@ function lead(row,index){
   for(const value of [row.pic,row.status,row.contact_details,row.property_location,date,row.preferred_timeline,answers.value,answers.email]){
     tr.append(node('td',value??'—'))
   }
+  tr.children[3].dataset.state=row.status
+  tr.children[5].title=row.property_location
+  if(answers.value) tr.children[8].textContent=Number(answers.value).toLocaleString('en-MY')
   tr.onclick=()=>showDetail(row,open.textContent)
   return tr
 }
@@ -117,15 +120,22 @@ async function load(start=0){
   const seq=++request
   const overview=current==='overview'
   offset=start
+  $('empty').hidden=true
   $('total').textContent='Loading enquiries…'
   $('list').replaceChildren()
   $('pages').replaceChildren()
   try{
-    const {data,count}=await api({view:'inbox',offset,pic:overview?'':$('pic').value,status:overview?'':$('status').value})
+    const {data,count}=await api({view:'inbox',offset,search:overview?'':$('search').value.trim(),pic:overview?'':$('pic').value,status:overview?'':$('status').value})
     if(seq!==request) return
     if(count && offset>=count) return load(0)
     const visible=overview?data.slice(0,5):data
-    $('total').textContent=count?(overview?'Latest '+visible.length+' of '+count:(offset+1)+'–'+(offset+visible.length)+' of '+count)+' · Select a seller to view details or change their PIC and status.':overview?'No leads yet. New enquiries will appear here.':'No matching leads.'
+    const filtered=!overview && !!($('pic').value||$('status').value||$('search').value.trim())
+    $('empty').hidden=!!count
+    $('emptyTitle').textContent=filtered?'No matching leads':'No seller enquiries yet'
+    $('hint').textContent=filtered?'Try a different name, address or filter.':'Share the enquiry form with a seller. Their answers will appear here.'
+    $('clear').hidden=!filtered
+    $('preview').hidden=filtered
+    $('total').textContent=count?(overview?'Latest '+visible.length+' of '+count:(offset+1)+'–'+(offset+visible.length)+' of '+count)+' · Select a seller to review their enquiry.':''
     $('list').append(...visible.map(lead))
     if(overview) return
     for(const [label,target] of [['Previous',offset-20],['Next',offset+20]]){
@@ -137,6 +147,20 @@ async function load(start=0){
   }catch{if(seq===request) $('total').textContent='Could not load enquiries. Please refresh.'}
 }
 $('refresh').onclick=$('pic').onchange=$('status').onchange=()=>load()
+let timer
+$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(current==='leads') load()},280)}
+$('clear').onclick=()=>{ $('pic').value=$('status').value=$('search').value='';load() }
+let copied
+$('share').onclick=async()=>{
+  const url=$('preview').href
+  try{
+    await navigator.clipboard.writeText(url)
+    const label=$('share').querySelector('span')
+    label.textContent='Link copied'
+    clearTimeout(copied)
+    copied=setTimeout(()=>label.textContent='Copy form link',1800)
+  }catch{window.prompt('Copy the enquiry form link',url)}
+}
 let current
 async function counts(){
   const panel=$('counts')
@@ -158,7 +182,8 @@ async function counts(){
 function navigate(){
   const hash=location.hash.slice(1)
   current=['leads','settings'].includes(hash)?hash:'overview'
-  $('title').textContent=current[0].toUpperCase()+current.slice(1)
+  $('share').hidden=current==='settings'
+  $('crumb').textContent=$('title').textContent=current[0].toUpperCase()+current.slice(1)
   document.title=$('title').textContent+' | SellPropertyNow'
   for(const a of document.querySelectorAll('aside a')) {
     if(a.hash==='#'+current) a.setAttribute('aria-current','page')
@@ -170,19 +195,22 @@ function navigate(){
   $('sheet').hidden=current==='settings'
   $('detail').close()
   if(current==='overview'){
-    $('pic').value=$('status').value=''
+    $('search').value=$('pic').value=$('status').value=''
     counts()
   }
   if(current!=='settings') load()
   window.scrollTo(0,0)
 }
 $('close').onclick=()=>$('detail').close()
-const density=$('density')
-try{if(localStorage.getItem('spacing')==='compact') density.value='compact'}catch{}
-density.onchange=()=>{
-  $('sheet').classList.toggle('compact',density.value==='compact')
-  try{localStorage.setItem('spacing',density.value)}catch{}
+const density=document.querySelectorAll('input[name=density]')
+function spacing(value){
+  $('sheet').classList.toggle('compact',value==='compact')
+  for(const input of density) input.checked=input.value===value
 }
-density.onchange()
+try{spacing(localStorage.getItem('spacing')==='compact'?'compact':'normal')}catch{}
+for(const input of density) input.onchange=()=>{
+  spacing(input.value)
+  try{localStorage.setItem('spacing',input.value)}catch{}
+}
 window.onhashchange=navigate
 navigate()
