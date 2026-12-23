@@ -1,27 +1,32 @@
-const {configuration, authorized} = require('../access')
+const {login, authorized} = require('../access')
 const hosts = new Set(['sellpropertynow-admin.vercel.app','admin.sellpropertynow.biz'])
 const cookie = '__Host-spn'
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'private, no-store')
-  const config = configuration(process.env)
+  const {GOOGLE_CLIENT_ID:clientId,SUPABASE_PUBLISHABLE_KEY:key} = process.env
+  const config = clientId && key ? {clientId,key} : null
   const {host, origin} = req.headers
   if (req.method === 'POST') {
     if (!hosts.has(host) || origin !== 'https://' + host) return res.status(403).end()
     const logout = req.body?.action === 'logout'
-    const token = logout ? '' : req.body?.credential
+    const token = logout ? '' : await login(req.body,req.cookies?.['__Host-nonce'],config)
     if (!logout && !await authorized(token, config)) return res.status(403).end()
-    res.setHeader('Set-Cookie', cookie + '=' + token +
-      '; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=' + (logout ? 0 : 3600))
+    res.setHeader('Set-Cookie', ['__Host-nonce=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0',cookie + '=' + token +
+      '; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=' + (logout ? 0 : 3600)])
     if (logout) return res.redirect(303, '/')
     return res.status(204).end()
   }
   if (req.method !== 'GET') return res.status(405).end()
   const ready = hosts.has(host) && config
   const authenticated = ready && await authorized(req.cookies?.[cookie], config)
+  const {randomBytes,createHash} = require('node:crypto')
+  const nonce = randomBytes(32).toString('hex')
+  const digest = createHash('sha256').update(nonce).digest('hex')
+  if (ready && !authenticated) res.setHeader('Set-Cookie','__Host-nonce='+nonce+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=600')
   const signIn = ready ?
     `<script src="/login.js"></script>
-    <div id="g_id_onload" data-client_id="${config.clientId}" data-callback="signIn" data-auto_prompt="false"></div>
+    <div id="g_id_onload" data-client_id="${config.clientId}" data-nonce="${digest}" data-callback="signIn" data-auto_prompt="false"></div>
     <div class="g_id_signin" data-size="large"></div>
     <script src="https://accounts.google.com/gsi/client" async></script>
     <p role="status"></p>` :

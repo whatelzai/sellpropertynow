@@ -1,23 +1,27 @@
-const { OAuth2Client } = require('google-auth-library')
-const google = new OAuth2Client()
-
-function configuration(env) {
-  const clientId = env.GOOGLE_CLIENT_ID?.trim()
-  const emails = new Set((env.ADMIN_EMAILS || '').toLowerCase().split(',').map(x => x.trim()))
-  if (!clientId || !/^[\w-]+\.apps\.googleusercontent\.com$/.test(clientId)) return null
-  if (emails.size !== 4 || [...emails].some(x => !/^[^@\s]+@[^@\s]+$/.test(x))) return null
-  return {clientId, emails}
+const {createClient} = require('@supabase/supabase-js')
+const url = 'https://oirwzirkaihmrynbpzpf.supabase.co'
+function client(key, token) {
+  return createClient(url, key, {
+    auth: {persistSession:false, autoRefreshToken:false, detectSessionInUrl:false},
+    global: {headers:token ? {Authorization:'Bearer '+token} : {}}
+  })
 }
-
-async function authorized(token, config, verifier = google) {
-  if (!config || typeof token !== 'string' || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token) || token.length > 3800) return false
+async function authorized(token, config, connect = client) {
+  if (!config || typeof token !== 'string' || token.length > 3800 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return false
   try {
-    const ticket = await verifier.verifyIdToken({idToken: token, audience: config.clientId})
-    const claims = ticket.getPayload()
-    return claims.email_verified === true && claims.exp > Date.now()/1000 &&
-      config.emails.has(claims.email.toLowerCase())
+    const db = connect(config.key,token)
+    const {data,error} = await db.rpc('is_spn_admin')
+    return !error && data === true
   } catch {
     return false
   }
 }
-module.exports = {configuration, authorized}
+async function login(body,nonce,config) {
+  if (!config || !nonce || typeof body?.credential !== 'string' || body.credential.length > 8192) return null
+  const {data,error} = await client(config.key).auth.signInWithIdToken({
+    provider:'google',token:body.credential,nonce
+  })
+  if (error) return null
+  return data.session?.access_token
+}
+module.exports = {login,authorized}
