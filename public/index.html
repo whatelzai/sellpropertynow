@@ -36,21 +36,32 @@
 <section id="why"><img loading="lazy" src="inside.jpg" alt="A bright living room opening onto a garden">
 <div><h2>Why sell directly<br>to me?</h2>
 <h3>Keep your situation private</h3>
-<p>We can talk about the property without a public listing or an open house. You don’t need to explain why you’re selling.</p>
+<p>We can talk about the property without a public listing or an open house. You can keep personal circumstances private.</p>
 <h3>Find out what timing is possible</h3>
 <p>Tell me when you’d like to move. I’ll tell you whether I can meet that date so you can plan around it.</p>
 <h3>Compare before you commit</h3>
 <p>Ask me directly about price and terms. You can weigh any offer against your other options before deciding whether to sell.</p></div>
 </section>
-<section id="contact"><h2>Could I buy your home?</h2>
-<p>Fill out the Google Form with your property’s location, your preferred timeline and how to reach you. There’s no obligation to sell.</p>
-<button class="button" disabled>
-<svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
-  <path fill="white" d="M3 0h12l9 9v18q0 3-3 3H3q-3 0-3-3V3q0-3 3-3Z"/>
-  <path fill="#c4abf6" d="M15 0v7q0 2 2 2h7Z"/>
-  <path stroke="var(--forms)" stroke-width="2" d="M4 13h2m3 0h11M4 18h2m3 0h11M4 23h2m3 0h11"/>
-</svg>
-Fill out the Google Form</button><small>Coming soon · Enquiries are currently closed</small></section>
+<section id="contact">
+<h2>Tell us about your property.</h2>
+<p>Share the details so our team can review your property and get in touch. There’s no obligation to sell.</p>
+<form id="seller" method="post" action="/api/enquiry">
+<div id="step" tabindex="-1">Loading questions…</div>
+<progress max="5" value="1" aria-label="Form progress"></progress>
+<div id="questions"></div>
+<div id="last" hidden>
+<label>Property photos or documents (optional)
+<input type="file" multiple accept="image/jpeg,image/webp,image/png,application/pdf"></label>
+<small>Up to 10 JPG, PNG, WebP or PDF files, 10 MB each. Remove identification numbers, signatures and bank details before uploading.</small>
+<label class="consent"><input type="checkbox" required> I agree that SellPropertyNow can store my details and files, review my property and contact me about this enquiry.</label>
+</div>
+<input type="hidden" name="website">
+<div class="actions"><button type="button" hidden>Back</button><button class="button" disabled>Continue →</button></div>
+</form>
+<div role="status" id="message"></div>
+<noscript>Please enable JavaScript to send an enquiry.</noscript>
+<script src="/seller.js"></script>
+</section>
 </main>
 <footer>SellPropertyNow<a href="#">Back to top ↑</a></footer>
 </html>

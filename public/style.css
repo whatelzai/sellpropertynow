@@ -49,3 +49,18 @@ small{display:block;margin-top:14px}
 a.button{transition:transform .2s}
 a.button:hover{transform:translateY(-3px)}
 }
+#seller{max-width:720px;margin:auto;background:#faf9f4;color:#122e4b;text-align:left;padding:clamp(20px,4vw,48px);border-radius:18px}
+#seller [hidden]{display:none}
+#step{font:normal clamp(23px,3vw,32px) Georgia;scroll-margin:40px;outline:none}
+progress{width:100%;accent-color:#7248cc;height:10px}
+#questions{display:grid;gap:18px;margin:20px 0}
+#seller label{font-size:16px;font-weight:600;min-width:0}
+#seller input:not([type=checkbox],[type=hidden]),select,textarea{display:block;font:normal 16px Arial;color:#122e4b;width:100%;border:1px solid #98aabd;border-radius:7px;background:white;padding:13px;margin-top:6px}
+textarea{resize:vertical;min-height:85px}
+.consent{display:flex;gap:10px;margin-block:24px}
+.consent input{flex:none;width:20px;height:20px}
+.actions{display:flex;justify-content:space-between;margin-top:28px;gap:8px}
+.actions button{cursor:pointer}
+.actions button:first-child{background:none;color:#2158b4;border:none;font:inherit}
+.actions .button{margin-left:auto}
+#message:not(:empty){margin:24px auto;max-width:45ch}

@@ -7,3 +7,18 @@ p{margin:12px 0 28px}
 button{padding:13px 24px;background:#2158b4;color:white;border:none;border-radius:24px;font:bold 16px Arial;cursor:pointer}
 button:disabled{background:#e6edf5;color:#425770;cursor:not-allowed}
 a{color:#2158b4}
+main.inbox{width:min(92vw,1100px);margin:auto;align-self:start}
+body:has(.inbox){align-items:start}
+#filters,.controls,#pages{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:24px 0}
+select{display:block;font:inherit;padding:9px;border:1px solid #98aabd;border-radius:8px;margin-top:4px;background:white;color:inherit}
+details{padding:20px;background:white;border-radius:12px;margin-bottom:12px;overflow-wrap:anywhere}
+summary{display:grid;grid-template-columns:1fr 2fr 1.3fr 1fr;gap:15px;cursor:pointer;align-items:center}
+summary b{color:#2158b4}
+summary b:before{content:'▸ ';color:#2158b4}
+details[open] summary b:before{content:'▾ '}
+time,dt{font-size:15px;color:#486384}
+dl{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+dd{margin:0;white-space:pre-wrap}
+details a{display:block}
+.inbox form button{color:#2158b4;background:#e6edf5}
+@media(max-width:720px){summary,dl{grid-template-columns:1fr;gap:5px}dd{margin-bottom:10px}}

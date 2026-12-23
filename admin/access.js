@@ -24,4 +24,4 @@ async function login(body,nonce,config) {
   if (error) return null
   return data.session?.access_token
 }
-module.exports = {login,authorized}
+module.exports = {login,authorized,client}

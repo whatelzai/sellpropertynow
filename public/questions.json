@@ -1,0 +1,29 @@
+[
+ ["Contact details",[
+  ["name","Full name","text"],["email","Email address","email"],["phone","Contact number","tel"],["agent","Are you a property agent?",["No","Yes"]]
+ ]],
+ ["Your property",[
+  ["address","Full property address, including postcode","textarea"],
+  ["type","Property type",["Walk-up apartment","Apartment with lift","Condominium / serviced apartment","Linked / terrace house","Semi-detached house","Bungalow / villa","Shophouse / shoplot","Factory","Retail / office lot","Other"]],
+  ["age","Property age (years)","number"],["built","Built-up area (sq ft)","number"],["land","Land size (sq ft)","number"],
+  ["remarks","Property features, e.g. corner lot or two storeys","text"],
+  ["tenure","Tenure",["Freehold","Leasehold"]],["title","Individual or strata title issued?",["Yes","No"]],["bumi","Bumi lot?",["Yes","No"]]
+ ]],
+ ["Rooms and condition",[
+  ["bedrooms","Bedrooms","number"],["bathrooms","Bathrooms","number"],["parking","Parking spaces","number"],
+  ["occupancy","Occupancy",["Owner-occupied","Tenanted","Vacant"]],["rent","Monthly rent (RM)","number"],
+  ["furnishing","Furnishing",["Fully furnished","Partly furnished","Unfurnished"]],
+  ["renovated","Has the property been renovated?",["Yes","No"]],
+  ["repairs","Current condition",["Move-in ready","Minor repairs needed","Major repairs needed"]]
+ ]],
+ ["Value and financing",[
+  ["value","Estimated property value (RM)","number"],["source","Valuation source, e.g. agent, bank or own estimate","text"],
+  ["maintenance","Monthly maintenance fee (RM)","number"],["loan","Outstanding loan balance (RM)","number"],["instalment","Monthly instalment (RM)","number"]
+ ]],
+ ["Your sale",[
+  ["timeline","When would you like to sell?",["1–3 months","3–6 months","6–12 months"]],
+  ["listed","Is it currently on the market?",["Yes","No"]],
+  ["discount","Would you consider a discounted offer?",["Yes","No"]],
+  ["reason","What’s prompting the sale?","textarea"]
+ ]]
+]
