@@ -9,18 +9,21 @@ button:disabled{background:#e6edf5;color:#425770;cursor:not-allowed}
 a{color:#2158b4}
 [hidden]{display:none!important}
 body:has(.inbox){display:block;background:white}
-.inbox{--line:#dce3eb;--muted:#51667e;display:grid;grid-template-columns:238px minmax(0,1fr);padding:0;width:100%;min-height:100dvh;font:15px/1.5 system-ui,sans-serif;color:#192f48;font-variant-numeric:tabular-nums}
+.inbox{--line:#dce3eb;--muted:#51667e;display:grid;grid-template-columns:288px minmax(0,1fr);padding:0;width:100%;min-height:100dvh;font:15px/1.5 system-ui,sans-serif;color:#192f48;font-variant-numeric:tabular-nums}
 .inbox a{text-decoration:none}
 .inbox a:hover{text-decoration:underline}
 aside{position:sticky;top:0;height:100dvh;background:#f5f7fa;border-right:1px solid var(--line);padding:28px 14px 18px;display:flex;flex-direction:column}
 aside strong{padding:0 10px 34px}
 aside a,aside button{display:flex;align-items:center;gap:10px;color:inherit;font:500 15px system-ui;padding:12px;border-radius:7px;background:none}
 aside a[aria-current],aside a:hover,aside button:hover{background:#e3ecfa;color:#174f9d;text-decoration:none!important}
-aside footer{margin-top:auto;padding:16px 4px 0;border-top:1px solid var(--line)}
-aside small,.account{padding:0 6px}
-.account{font-weight:600;font-size:14px;overflow-wrap:anywhere;margin:3px 0 14px}
-aside form{display:flex;justify-content:space-between}
-aside form>*{padding:10px 6px;gap:6px;font-size:14px}
+aside footer{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;min-width:0}
+.avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#2158b4;color:white;font-weight:600}
+.account{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500}
+aside form{display:flex;margin-left:auto;align-items:center}
+aside form>*{padding:0;justify-content:center;width:34px;height:36px}
+aside form:before,aside form a:after{content:"";width:1px;height:16px;background:#cbd5e1}
+aside form a{position:relative}
+aside form a:after{position:absolute;right:0}
 article{min-width:0;padding:32px clamp(18px,3vw,54px)}
 header,.heading,#filters,.controls,#pages{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 header,.heading{justify-content:space-between}
@@ -63,12 +66,10 @@ dd{margin:0;white-space:pre-wrap}
 .inbox{display:block}
 aside{position:static;height:auto;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px}
 aside strong{padding:0;font-size:18px}
-aside footer{display:contents}
-aside small{display:none}
-.account{margin:0;font-size:12px;align-self:center;max-width:43vw}
+aside footer{grid-column:1/-1;padding-top:10px}
 nav{display:flex}
-aside a,aside button,aside form>*{padding:9px 5px;font-size:13px;gap:4px}
-aside svg{display:none}
+aside nav a{padding:9px 5px;font-size:13px;gap:4px}
+aside nav svg{display:none}
 #counts{grid-template-columns:repeat(2,1fr)}
 #counts a{padding:10px 14px}
 #counts a:first-child{grid-column:1/-1}
