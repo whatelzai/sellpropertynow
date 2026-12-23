@@ -45,11 +45,24 @@ async function api(params,body){
   if(!response.ok) throw Error()
   return response.status===204?null:response.json()
 }
-function lead(row){
-  const card=node('details'), summary=node('summary')
+function lead(row,index){
+  const tr=node('tr')
   const answers=row.answers
   const date=new Date(row.created_at).toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'})
-  summary.append(node('b',answers.name||row.contact_details),node('span',row.property_location),node('span',row.pic+' · '+row.status),node('time',date))
+  const open=node('button',answers.name||row.contact_details)
+  const seller=node('th')
+  seller.scope='row'
+  seller.append(open)
+  tr.append(node('td',offset+index+1),seller)
+  for(const value of [row.pic,row.status,row.contact_details,row.property_location,date,row.preferred_timeline,answers.value,answers.email]){
+    tr.append(node('td',value??'—'))
+  }
+  tr.onclick=()=>showDetail(row,open.textContent)
+  return tr
+}
+function showDetail(row,name){
+  const answers=row.answers
+  $('seller').textContent=name
   const controls=node('div')
   controls.className='controls'
   function choice(key,label){
@@ -69,9 +82,9 @@ function lead(row){
     save.disabled=true
     try{
       await api({},{action:'manage',id:row.id,pic:pic.value,status:status.value})
-      summary.children[2].textContent=pic.value+' · '+status.value
       result.textContent='Saved'
-      if(($('pic').value && $('pic').value!==pic.value)||($('status').value && $('status').value!==status.value)) load()
+      if(current==='overview') counts()
+      load(offset)
     }catch{result.textContent='Could not save. Please retry.'}
     save.disabled=false
   }
@@ -81,8 +94,7 @@ function lead(row){
     if(answers[key]!=null) dl.append(node('dt',label),node('dd',answers[key]))
   }
   const files=node('div')
-  card.ontoggle=async()=>{
-    if(!card.open) return
+  async function attachments(){
     files.textContent='Checking attachments…'
     try{
       const links=await api({view:'files',id:row.id})
@@ -96,20 +108,26 @@ function lead(row){
       }
     }catch{files.textContent='Could not load attachments. Reopen to retry.'}
   }
-  card.append(summary,controls,dl,files)
-  return card
+  $('record').replaceChildren(controls,dl,files)
+  $('detail').showModal()
+  $('detail').scrollTop=0
+  attachments()
 }
 async function load(start=0){
   const seq=++request
+  const overview=current==='overview'
   offset=start
   $('total').textContent='Loading enquiries…'
   $('list').replaceChildren()
   $('pages').replaceChildren()
   try{
-    const {data,count}=await api({view:'inbox',offset,pic:$('pic').value,status:$('status').value})
+    const {data,count}=await api({view:'inbox',offset,pic:overview?'':$('pic').value,status:overview?'':$('status').value})
     if(seq!==request) return
-    $('total').textContent=count?(offset+1)+'–'+(offset+data.length)+' of '+count+' · Newest first · Malaysia time':'No enquiries found.'
-    $('list').append(...data.map(lead))
+    if(count && offset>=count) return load(0)
+    const visible=overview?data.slice(0,5):data
+    $('total').textContent=count?(overview?'Latest '+visible.length+' of '+count:(offset+1)+'–'+(offset+visible.length)+' of '+count)+' · Select a seller to view details or change their PIC and status.':overview?'No leads yet. New enquiries will appear here.':'No matching leads.'
+    $('list').append(...visible.map(lead))
+    if(overview) return
     for(const [label,target] of [['Previous',offset-20],['Next',offset+20]]){
       if(target<0 || target>=count) continue
       const button=node('button',label)
@@ -119,4 +137,52 @@ async function load(start=0){
   }catch{if(seq===request) $('total').textContent='Could not load enquiries. Please refresh.'}
 }
 $('refresh').onclick=$('pic').onchange=$('status').onchange=()=>load()
-load()
+let current
+async function counts(){
+  const panel=$('counts')
+  panel.textContent='Loading…'
+  try{
+    const values=await api({view:'counts'})
+    panel.replaceChildren()
+    const statuses=Array.from($('status').options,o=>o.value)
+    const numbers=[values.reduce((a,b)=>a+b,0),...values]
+    statuses.forEach((value,i)=>{
+      const link=node('a',value||'All leads')
+      link.href='#leads'
+      link.append(node('b',numbers[i]))
+      link.onclick=()=>{$('pic').value='';$('status').value=value}
+      panel.append(link)
+    })
+  }catch{panel.textContent='Could not load counts. Refresh to retry.'}
+}
+function navigate(){
+  const hash=location.hash.slice(1)
+  current=['leads','settings'].includes(hash)?hash:'overview'
+  $('title').textContent=current[0].toUpperCase()+current.slice(1)
+  document.title=$('title').textContent+' | SellPropertyNow'
+  for(const a of document.querySelectorAll('aside a')) {
+    if(a.hash==='#'+current) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  $('overview').hidden=current!=='overview'
+  $('settings').hidden=current!=='settings'
+  $('filters').hidden=current!=='leads'
+  $('sheet').hidden=current==='settings'
+  $('detail').close()
+  if(current==='overview'){
+    $('pic').value=$('status').value=''
+    counts()
+  }
+  if(current!=='settings') load()
+  window.scrollTo(0,0)
+}
+$('close').onclick=()=>$('detail').close()
+const density=$('density')
+try{if(localStorage.getItem('spacing')==='compact') density.value='compact'}catch{}
+density.onchange=()=>{
+  $('sheet').classList.toggle('compact',density.value==='compact')
+  try{localStorage.setItem('spacing',density.value)}catch{}
+}
+density.onchange()
+window.onhashchange=navigate
+navigate()

@@ -32,6 +32,12 @@ module.exports = async (req, res) => {
   if(req.query?.view){
     if(!authenticated) return res.status(401).end()
     const db=client(key,req.cookies[cookie])
+    if(req.query.view==='counts'){
+      const results=await Promise.all(['New','Contacted','In discussion','Closed'].map(status=>
+        db.from('seller_enquiries').select('id',{count:'exact',head:true}).eq('status',status)))
+      if(results.some(r=>r.error)) return res.status(503).end()
+      return res.json(results.map(r=>r.count))
+    }
     if(req.query.view==='files'){
       const id=req.query.id
       if(typeof id!=='string'|| !/^[a-f0-9-]{36}$/.test(id)) return res.status(400).end()
@@ -62,19 +68,14 @@ module.exports = async (req, res) => {
     <script src="https://accounts.google.com/gsi/client" async></script>
     <p role="status"></p>` :
     '<button disabled>Sign in with Google</button><p>Sign-in is not yet available.</p>'
+  // Only use identity claims after Supabase has validated this session.
   const content = authenticated ?
-    `<h1>Seller enquiries</h1>
-    <div id="filters"><label>Person in charge<select id="pic"><option value="">All PICs</option><option>Edmund</option><option>Lisa</option><option>Terrence</option><option>Emily</option></select></label>
-    <label>Status<select id="status"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>In discussion</option><option>Closed</option></select></label>
-    <button id="refresh">Refresh</button></div>
-    <p id="total" role="status"></p><div id="list"></div><div id="pages"></div>
-    <script src="/inbox.js" defer></script>
-    <form method="post" action="/api/portal"><button name="action" value="logout">Sign out</button></form>` :
-    `<h1>Admin sign-in</h1><p>Use your approved Google account to continue.</p>${signIn}`
+    require('../dashboard')(JSON.parse(Buffer.from(req.cookies[cookie].split('.')[1],'base64url')).email) :
+    `<strong>SellPropertyNow</strong><h1>Admin sign-in</h1><p>Use your approved Google account to continue.</p>${signIn}
+    <p><a href="https://sellpropertynow.vercel.app/">Visit the public site</a></p>`
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.end(`<!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>SellPropertyNow Admin</title><link rel="stylesheet" href="/style.css">
-    <main class="${authenticated?'inbox':'login'}"><strong>SellPropertyNow</strong>${content}
-    <p><a href="https://sellpropertynow.vercel.app/">Visit the public site</a></p></main></html>`)
+    <main class="${authenticated?'inbox':'login'}">${content}</main></html>`)
 }
