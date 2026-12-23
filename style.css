@@ -6,26 +6,22 @@ header,footer{padding:28px 6%;font-size:16px}
 .brand svg,em{color:#2158b4}
 nav{gap:38px}
 a{color:inherit;text-decoration:none}
-a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+a:hover{text-decoration:underline;text-underline-offset:5px}
 section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:7vw 6%}
 .hero{padding:3vw 0 6vw 6%;grid-template-columns:44% 56%;gap:0}
 img{width:100%;object-fit:cover;display:block}
 .hero img{height:clamp(480px,42vw,760px);object-position:62%}
 h1,h2{font:normal 5vw/.99 Georgia,serif;letter-spacing:-.05em;margin:0}
-h1{font-size:5.95vw}
+h1{font-size:5.35vw}
 p{max-width:39ch;margin:24px 0 32px}
 .button{display:inline-flex;gap:24px;background:#2158b4;color:white;padding:16px 24px;border-radius:40px;font:bold 16px Arial}
 .button:hover{background:#123e87;text-decoration:none}
 span{font:24px/1 Arial}
 .needs{background:#e6edf5;align-items:start}
-details{padding:18px 0}
-details:first-child{padding-top:0}
-summary,h3{font:normal clamp(24px,2.1vw,40px) Georgia,serif;letter-spacing:-.03em}
-summary{display:flex;justify-content:space-between;cursor:pointer;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+'}
-details[open] summary:after{content:'−'}
-details p,#why p{margin:10px 0 0;max-width:48ch}
+.hero p{width:90%}
+.needs h3:first-child{margin-top:0}
+h3{font:normal clamp(26px,2.3vw,40px) Georgia,serif;letter-spacing:-.03em}
+.needs p,#why p{margin:10px 0 0;max-width:48ch}
 #why img{height:100%;max-height:700px}
 h3{margin:30px 0 0}
 #contact{display:block;text-align:center;background:#122e4b;color:white}
@@ -39,7 +35,7 @@ header,footer{padding:22px 5%;font-size:14px}
 nav a:first-child{display:none}
 section,.hero{grid-template-columns:1fr;padding:56px 5%;gap:34px}
 .hero{padding-top:24px;padding-bottom:0}
-h1{font-size:12.6vw}
+h1{font-size:11vw}
 h2{font-size:10vw}
 .hero img{width:100vw;margin-left:-5vw;height:74vw}
 #why img{height:62vw}
@@ -49,7 +45,7 @@ button.button:disabled{cursor:not-allowed}
 small{display:block;margin-top:14px}
 @media(prefers-reduced-motion:no-preference){
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
-.hero div,.hero img,details[open] p{animation:enter .55s ease-out}
+.hero div,.hero img{animation:enter .55s ease-out}
 a.button{transition:transform .2s}
 a.button:hover{transform:translateY(-3px)}
 }
