@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
 <a class="brand" href="#"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 18 20 2l19 16v20H24V23h-8v15H1z"/></svg>SellPropertyNow</a>
-<nav><a href="#why">Why sell directly?</a><a href="#contact">Enquiry form ↓</a></nav>
+<nav><a href="#why">Why sell directly?</a><a href="/enquiry">Enquiry form →</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -45,22 +45,7 @@
 <section id="contact">
 <h2>Tell us about your property.</h2>
 <p>Share the details so our team can review your property and get in touch. There’s no obligation to sell.</p>
-<form id="seller" method="post" action="/api/enquiry">
-<div id="step" tabindex="-1">Loading questions…</div>
-<progress max="5" value="1" aria-label="Form progress"></progress>
-<div id="questions"></div>
-<div id="last" hidden>
-<label>Property photos or documents (optional)
-<input type="file" multiple accept="image/jpeg,image/webp,image/png,application/pdf"></label>
-<small>Up to 10 JPG, PNG, WebP or PDF files, 10 MB each. Remove identification numbers, signatures and bank details before uploading.</small>
-<label class="consent"><input type="checkbox" required> I agree that SellPropertyNow can store my details and files, review my property and contact me about this enquiry.</label>
-</div>
-<input type="hidden" name="website">
-<div class="actions"><button type="button" hidden>Back</button><button class="button" disabled>Continue →</button></div>
-</form>
-<div role="status" id="message"></div>
-<noscript>Please enable JavaScript to send an enquiry.</noscript>
-<script src="/seller.js"></script>
+<a class="button" href="/enquiry">Start your enquiry <span aria-hidden="true">→</span></a>
 </section>
 </main>
 <footer>SellPropertyNow<a href="#">Back to top ↑</a></footer>

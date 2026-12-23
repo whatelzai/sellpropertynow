@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property enquiry | SellPropertyNow</title>
+<meta name="description" content="Tell us about your property in Kuala Lumpur or Selangor and how to reach you about a direct sale.">
+<link rel="canonical" href="https://sellpropertynow.vercel.app/enquiry">
+<link rel="stylesheet" href="/style.css">
+<header>
+<a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 18 20 2l19 16v20H24V23h-8v15H1z"/></svg>SellPropertyNow</a>
+<a href="/">← Home</a>
+</header>
+<main>
+<section id="contact" class="enquiry">
+<h1>Property enquiry</h1>
+<p>Tell us about your property in five steps. There’s no obligation to sell.</p>
+<form id="seller" method="post" action="/api/enquiry">
+<div id="step" tabindex="-1">Loading questions…</div>
+<progress max="5" value="1" aria-label="Form progress"></progress>
+<div id="questions"></div>
+<div id="last" hidden>
+<label>Property photos or documents (optional)
+<input type="file" multiple accept="image/jpeg,image/webp,image/png,application/pdf"></label>
+<small>Up to 10 JPG, PNG, WebP or PDF files, 10 MB each. Remove identification numbers, signatures and bank details before uploading.</small>
+<label class="consent"><input type="checkbox" required> I agree that SellPropertyNow can store my details and files, review my property and contact me about this enquiry.</label>
+</div>
+<input type="hidden" name="website">
+<div class="actions"><button type="button" hidden>Back</button><button class="button" disabled>Continue →</button></div>
+</form>
+<div role="status" id="message"></div>
+<noscript>Please enable JavaScript to send an enquiry.</noscript>
+<script src="/seller.js"></script>
+</section>
+</main>
+<footer>SellPropertyNow<a href="#">Back to top ↑</a></footer>
+</html>

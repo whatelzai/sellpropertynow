@@ -64,3 +64,6 @@ textarea{resize:vertical;min-height:85px}
 .actions button:first-child{background:none;color:#2158b4;border:none;font:inherit}
 .actions .button{margin-left:auto}
 #message:not(:empty){margin:24px auto;max-width:45ch}
+
+#contact.enquiry{padding-block:clamp(32px,4vw,70px);min-height:80vh}
+.enquiry h1{font-size:clamp(40px,5vw,76px)}
