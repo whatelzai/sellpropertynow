@@ -13,3 +13,33 @@ async function signIn({credential}) {
     message.textContent = 'Could not connect. Please try again.'
   }
 }
+
+const button = document.getElementById('google-button')
+const googleId = window.google?.accounts?.id
+function showLoadError() {
+  button.hidden = true
+  document.getElementById('load-error').hidden = false
+}
+
+if (!googleId) {
+  showLoadError()
+} else {
+  googleId.initialize({
+    client_id: button.dataset.clientId,
+    nonce: button.dataset.nonce,
+    callback: signIn
+  })
+  // Google accepts a pixel width. Redraw only when the panel changes width.
+  let width = 0
+  const resize = new ResizeObserver(() => {
+    const next = Math.min(400, button.clientWidth)
+    if (!next || next === width) return
+    width = next
+    button.replaceChildren()
+    googleId.renderButton(button, {size: 'large', theme: 'outline', width})
+  })
+  resize.observe(button)
+  setTimeout(() => {
+    if (!button.childElementCount) showLoadError()
+  }, 10000)
+}

@@ -64,21 +64,13 @@ module.exports = async (req, res) => {
   const nonce = randomBytes(32).toString('hex')
   const digest = createHash('sha256').update(nonce).digest('hex')
   if (ready && !authenticated) res.setHeader('Set-Cookie','__Host-nonce='+nonce+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=600')
-  const signIn = ready ?
-    `<script src="/login.js"></script>
-    <div id="g_id_onload" data-client_id="${config.clientId}" data-nonce="${digest}" data-callback="signIn" data-auto_prompt="false"></div>
-    <div class="g_id_signin" data-size="large"></div>
-    <script src="https://accounts.google.com/gsi/client" async></script>
-    <p role="status"></p>` :
-    '<button disabled>Sign in with Google</button><p>Sign-in is not yet available.</p>'
   // Only use identity claims after Supabase has validated this session.
   const content = authenticated ?
     require('../dashboard')(JSON.parse(Buffer.from(req.cookies[cookie].split('.')[1],'base64url')).email) :
-    `<strong>SellPropertyNow</strong><h1>Admin sign-in</h1><p>Use your approved Google account to continue.</p>${signIn}
-    <p><a href="https://sellpropertynow.vercel.app/">Visit the public site</a></p>`
+    require('../signin')(ready && config.clientId, digest)
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.end(`<!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>SellPropertyNow Admin</title><link rel="stylesheet" href="/style.css">
+    <title>SellPropertyNow Admin</title><link rel="stylesheet" href="${authenticated?'/style.css':'/login.css'}">
     <main class="${authenticated?'inbox':'login'}">${content}</main></html>`)
 }

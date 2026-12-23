@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/plex.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 64px);
+  background: #f2f5f9;
+  color: #142b45;
+  font: 400 16px/1.5 "IBM Plex Sans", sans-serif;
+}
+/* One sheet, divided between the gate and the account controls. */
+.login {
+  display: grid;
+  grid-template-columns: 52fr minmax(360px, 48fr);
+  width: min(100%, 1024px);
+  background: white;
+  border: 1px solid #dfe4ea;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.login > img {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: clamp(420px, min(58svh, 50vw), 544px);
+  padding: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 56px);
+  gap: 40px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.brand svg { color: #2158b4 }
+section { width: 100% }
+h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+p { margin: 0; color: #4e6074; text-wrap: pretty }
+.intro { margin: 10px 0 26px }
+a { color: #164b9e; text-underline-offset: 4px }
+.public {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: -10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.public:hover { text-decoration: underline }
+a:focus-visible { outline: 2px solid #2158b4; outline-offset: 3px }
+#google-button { min-height: 40px }
+#google-button:empty { background: #f2f5f9; border-radius: 5px }
+@media (scripting: none) { #google-button { display: none } }
+[role="status"]:not(:empty) { margin-top: 12px; font-size: 15px }
+@media (max-width: 760px) {
+  body { padding: 16px }
+  .login { grid-template-columns: minmax(0, 1fr); max-width: 460px }
+  .login > img { height: min(30svh, 61vw, 300px); object-position: 50% 70% }
+  .panel {
+    min-height: auto;
+    padding: clamp(20px, 7vw, 36px);
+    gap: clamp(24px, 4svh, 40px);
+  }
+  .brand { font-size: 18px }
+  .brand svg { width: 23px; height: 23px }
+  h1 { font-size: 24px }
+  .intro { margin: 8px 0 20px }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body { padding: 10px }
+  .login { grid-template-columns: 1fr minmax(min(100%, 325px), 1.2fr); max-width: 840px }
+  .login > img { height: 100% }
+  .panel { min-height: 0; padding: 20px 28px; gap: 16px }
+  h1 { font-size: 24px }
+  .intro { margin: 6px 0 16px }
+}
